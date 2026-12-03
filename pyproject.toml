@@ -42,6 +42,10 @@ lewm = [
   "torchvision>=0.19",
 ]
 
+pusht-pro = [
+  "jepa-dojo @ git+https://github.com/halcdev/jepa-dojo@24f06e93ef572a6c72ff5e7ee66b9609aec57e1b",
+]
+
 [project.scripts]
 clear-lewm = "clear_lewm.cli:main"
 
