@@ -1,0 +1,44 @@
+{
+ "base_commit": "e8292bb0eb796f52220c061c2568ec1984a48011",
+ "base_version": "v0.8.0",
+ "clear_lewm_digest": "1c82436b8d56bf9ca95a332d4a1c654afbb1375e14a02bc7ee139e4ef868f267",
+ "clear_lewm_files": {
+  "__init__.py": "4ef62efb18e54cfc86d9a570d13aa4f31a1e04d4d754a97f255b52c599eb3199",
+  "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+  "audit.py": "f06ce982fca7808834980f68a101b058155ca9c2976f672c46e1ea65e8de3331",
+  "causal_history_20261021.py": "9bda090a569ff05deb68df5f0cd14bcd795ae78554d16bf37b07f7c3cc871c10",
+  "cli.py": "7da08bf84b9bfe894264b3f82dbedf4129e670a67d7ac5996545953881745e36",
+  "datasets.py": "48256a4e8e9e92d9c335dbec027d57995a060cc41eab40f0d47e0d4f47bb07b4",
+  "environment.py": "85e7a68db62e91edcae1b00b5e6f036849c7686d75bf48d06e1d1f3e996f5faf",
+  "fast_conversion.py": "af7ca5f9f09f528cd7f2e2938f4496bce25859c76affa985c2ca90e8fdd5b27d",
+  "fast_dataset.py": "553b8d3c4e6e3edca8dc20662751d27bb9785347377a8d6eeb3df27093fda5dd",
+  "fast_profiles.py": "9bd34f42649fe08c49587ce6aaf96bc0fcc2815b8cc1eb96e4513a9c8ba9ab5e",
+  "manifests.py": "1dd295b760aa8a59033e01d387dbd1f5e543cfd606b3fc9ea2251e6134332d51",
+  "metrics.py": "14aed46cf8968f98cac6d6a7377cca7629255a1715fde20fb4b3715c67f34d2a",
+  "protocols.py": "8cd6aa4e4ac491f4301688d393f07ef71210a9d10ce0313a98cbbea622605484",
+  "runner.py": "c4c8ddeec31e3f09f95bb55a5a99198a68b18942c5ea48e700f23fc3fd379af0",
+  "runtime.py": "4ee7797e282bf1aec12e5ee5e67b261fc46066bff450a4c18b276e73648e3827",
+  "submissions.py": "1d85579a6bd2bad96dbdd3c8501db8b9532c19c31dd45861fd67c21ea9d648b0",
+  "tasks.py": "2a153006aa3510df2c26695f805ec28a89fca2ce98d9dc2c5ec08eb937c6911a",
+  "topology.py": "5da80618522e0f61d43ff24513446b3a8d71739837d47fd737be0c5731910de4",
+  "tworoom_runtime.py": "cc3552ddd18639839a644250a2749f0844b033cbee2600878d5ab3701d964bf7",
+  "v09.py": "337b7f49e7d5751765a8dd7d32cf2025342f8ce427a1a6c4119b57aea6ce632a",
+  "validator_20261021.py": "df73c6e24ce1063a9d74fe61b4ac2de3ccd83ff997e8dff63c202a40a9dd65e3"
+ },
+ "label": "CLEAR-LeWM v0.9 (RTX 4090)",
+ "le_wm_commit": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+ "name": "CLEAR-LeWM v0.9",
+ "patch_file": "PATCHES_v09_vs_v080.diff",
+ "patch_sha256": "1ec3befa08ce460e38ebbfb437ee8416d1c7c73b3c2998b7c44accdadee0a63a",
+ "revisions": [
+  {
+   "change": "validator: Direct cells have no GPU-model or version restriction (junhan's cross-GPU tests); search planners keep RTX 4090 and pins",
+   "date": "2026-10-23"
+  },
+  {
+   "change": "validator: torch/torchvision/cuDNN versions and TF32 flags recorded but not enforced (ablation: no material effect); optional numerics mode 'fp32'",
+   "date": "2026-10-23"
+  }
+ ],
+ "rule": "eval_rule_20261021"
+}

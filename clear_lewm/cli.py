@@ -9,6 +9,7 @@ from .manifests import generate_manifest, save_manifest
 from .metrics import load_success_trace, summarize_success
 from .protocols import PROTOCOLS, TASKS
 from .runner import evaluate_manifest
+from .v09 import load_solver_spec
 from .submissions import validate_submission
 
 
@@ -136,6 +137,27 @@ def build_parser() -> argparse.ArgumentParser:
             "recorded as non-reference"
         ),
     )
+    evaluate.add_argument(
+        "--history-blocks",
+        type=int,
+        default=0,
+        help="previous action blocks the model conditions on (causal history; 0 = none)",
+    )
+    evaluate.add_argument(
+        "--history-block-size",
+        type=int,
+        help="primitive actions per history block; default = the plan action_block",
+    )
+    evaluate.add_argument(
+        "--no-history-placeholder",
+        choices=("nan", "drop"),
+        default="nan",
+        help="how info['action'] is hidden from models without action history",
+    )
+    evaluate.add_argument(
+        "--solver-spec",
+        help="planner spec JSON (planners_20261021 format) applied to the solver config",
+    )
     evaluate.add_argument("--random-results")
     evaluate.add_argument("--video-dir")
     return parser
@@ -210,6 +232,10 @@ def main(argv: list[str] | None = None) -> int:
             matmul_precision=args.matmul_precision,
             strict_checkpoint=args.strict_checkpoint,
             allow_modified_stable_worldmodel=(args.allow_modified_stable_worldmodel),
+            history_blocks=args.history_blocks,
+            history_block_size=args.history_block_size,
+            no_history_placeholder=args.no_history_placeholder,
+            solver_spec=load_solver_spec(args.solver_spec),
         )
         print(json.dumps(result["metrics"], indent=2, sort_keys=True))
         return 0

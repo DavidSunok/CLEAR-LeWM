@@ -200,13 +200,19 @@ def get_protocol(name: str) -> ProtocolSpec:
         ) from exc
 
 
-def protocol_from_dict(data: dict) -> ProtocolSpec:
-    """Restore the exact protocol embedded in a versioned manifest."""
+def protocol_from_dict(data: dict, strict: bool = False) -> ProtocolSpec:
+    """Restore the exact protocol embedded in a versioned manifest.
+
+    strict=True (CLEAR-LeWM v0.9 evaluation): every protocol field must be present in the
+    manifest; nothing is filled in from code defaults.
+    """
     get_protocol(data["name"])
     values = {}
     for name, definition in ProtocolSpec.__dataclass_fields__.items():
         if name in data:
             values[name] = data[name]
+        elif strict:
+            raise ValueError(f"Manifest protocol is missing field {name!r} (v0.9 requires every field)")
         elif definition.default is not MISSING:
             values[name] = definition.default
         elif definition.default_factory is not MISSING:

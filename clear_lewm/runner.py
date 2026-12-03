@@ -23,6 +23,8 @@ from .tasks import (
     reacher_joint_error,
 )
 from .tworoom_runtime import install_topology_success, topology_audit_records
+from . import v09
+from . import validator_20261021 as provenance
 
 OFFICIAL_DATASETS = {
     "pusht": "pusht_expert_train",
@@ -31,7 +33,8 @@ OFFICIAL_DATASETS = {
     "cube": "ogbench/cube_single_expert",
 }
 
-BENCHMARK_VERSION = "v0.8"
+BENCHMARK_VERSION = v09.BENCHMARK_VERSION
+BENCHMARK_LABEL = v09.BENCHMARK_LABEL
 
 
 def _json_safe(value):
@@ -482,8 +485,13 @@ def evaluate_manifest(
     matmul_precision: str | None = None,
     strict_checkpoint: bool = False,
     allow_modified_stable_worldmodel: bool = False,
+    history_blocks: int = 0,
+    history_block_size: int | None = None,
+    no_history_placeholder: str = "nan",
+    solver_spec: dict | None = None,
 ) -> dict:
     run_started = time.perf_counter()
+    v09.reject_legacy_switches()
     if inference_mode not in {"cem", "direct"}:
         raise ValueError(f"Unknown inference mode: {inference_mode}")
     if direct_target_mode not in {"query", "goal", "query_horizon"}:
@@ -495,7 +503,7 @@ def evaluate_manifest(
     manifest = load_manifest(manifest_path)
     manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     task = normalize_task(manifest["task"])
-    protocol = protocol_from_dict(manifest["protocol"])
+    protocol = protocol_from_dict(manifest["protocol"], strict=True)
     upstream_dir = Path(
         upstream_dir or Path(__file__).resolve().parents[1] / "third_party" / "le-wm"
     ).resolve()
@@ -569,6 +577,10 @@ def evaluate_manifest(
             if solver_batch_size < 1:
                 raise ValueError("solver_batch_size must be at least 1")
             cfg.solver.batch_size = int(solver_batch_size)
+        if policy != "random":
+            v09.apply_solver_spec(cfg, solver_spec, inference_mode)
+    history = v09.history_spec(history_blocks, history_block_size, int(cfg.plan_config.action_block))
+    trace_hooks = v09.load_trace_hooks()
 
     transform = {
         "pixels": _image_transform(cfg.eval.img_size),
@@ -612,6 +624,8 @@ def evaluate_manifest(
 
     requested_actor_warmstart = actor_warmstart
     actor_warmstart_effective = None
+    cost_counter = None
+    solver = None
     if policy == "random":
         attached_policy = swm.policy.RandomPolicy(seed=seed)
         checkpoint = None
@@ -653,6 +667,9 @@ def evaluate_manifest(
         checkpoint["state_dict_audit"] = _audit_checkpoint_state(
             model, policy, data_root, strict=strict_checkpoint
         )
+        cost_counter = provenance.CostCallCounter(model)
+        if trace_hooks is not None and not trace_hooks.install_model(model):
+            raise RuntimeError("trace hooks requested but could not be installed on the model")
         plan_config = swm.PlanConfig(**cfg.plan_config)
         solver = hydra.utils.instantiate(cfg.solver, model=model)
         attached_policy = swm.policy.WorldModelPolicy(
@@ -664,6 +681,16 @@ def evaluate_manifest(
 
     episodes = [pair["episode_id"] for pair in manifest["pairs"]]
     start_steps = [pair["start_step"] for pair in manifest["pairs"]]
+    attached_policy, history_record, episode_records = v09.wrap_history(
+        attached_policy, policy != "random", dataset, episodes, start_steps, history,
+        no_history_placeholder)
+    if trace_hooks is not None and history.uses_history:
+        trace_hooks.install_history(type(attached_policy))
+    reacher_audit = (
+        v09.ReacherTerminationAudit()
+        if task == "reacher" and protocol.success_mode == "task-sustained"
+        else None
+    )
     world = swm.World(**cfg.world, image_shape=(224, 224))
     try:
         if protocol.success_mode == "task-sustained":
@@ -678,6 +705,9 @@ def evaluate_manifest(
                 symmetry_aware=protocol.cube_symmetry_aware,
             )
         world.set_policy(attached_policy)
+        if reacher_audit is not None:
+            reacher_audit.record["gate_at_evaluate_start"] = reacher_audit.gate_state(world)
+        numerics_start = provenance.numerics_snapshot()
         evaluation_started = time.perf_counter()
         raw_metrics = world.evaluate(
             dataset=dataset,
@@ -689,7 +719,12 @@ def evaluate_manifest(
             video=Path(video_dir) if video_dir else None,
         )
         evaluation_seconds = time.perf_counter() - evaluation_started
+        numerics_end = provenance.numerics_snapshot()
+        if reacher_audit is not None:
+            reacher_audit.record["gate_at_evaluate_end"] = reacher_audit.gate_state(world)
     finally:
+        if reacher_audit is not None:
+            reacher_audit.close()
         world.close()
 
     episode_successes = np.asarray(raw_metrics["episode_successes"], dtype=bool)
@@ -707,9 +742,17 @@ def evaluate_manifest(
     summary.pop("final_state_success_rate_percent", None)
     summary.pop("sustained_success_rate_percent", None)
     summary.pop("sustained_steps", None)
+    episodes_record = episode_records()
+    for record, success in zip(episodes_record, episode_successes.tolist()):
+        record["success"] = bool(success)
+        record["pair_index"] = record["env"]
+    solver_resolved = OmegaConf.to_container(cfg.solver, resolve=True)
+    solver_resolved.pop("model", None)
     result = {
         "schema_version": "clear-lewm-result-v1",
         "benchmark_version": BENCHMARK_VERSION,
+        "benchmark_label": BENCHMARK_LABEL,
+        "clear_v09": v09.tree_provenance(),
         "task": task,
         "protocol": protocol.to_dict(),
         "policy": policy_label or policy,
@@ -763,7 +806,23 @@ def evaluate_manifest(
             ),
             "solver_target": OmegaConf.select(cfg, "solver._target_"),
             "direct_solver": direct_solver,
+            "planner": solver_spec,
         },
+        "solver_resolved": solver_resolved if policy != "random" else None,
+        "solver_trace": cost_counter.record() if cost_counter is not None else None,
+        "solver_timing": (
+            solver.timing_summary() if hasattr(solver, "timing_summary") else None
+        ),
+        "action_history": history_record,
+        "history_spec": history.to_dict(),
+        "episodes": episodes_record,
+        "numerics_start": numerics_start,
+        "numerics_end": numerics_end,
+        "process": provenance.process_snapshot(),
+        "imported_sources": provenance.imported_sources(
+            v09.source_roots(runtime_dir, upstream_dir)
+        ),
+        "trace_hooks": trace_hooks is not None,
         "metrics": summary,
         "episode_successes": episode_successes.tolist(),
         "raw_world_metrics": _json_safe(raw_metrics),
@@ -800,6 +859,11 @@ def evaluate_manifest(
             "modified_stable_worldmodel_allowed": (allow_modified_stable_worldmodel),
             "reacher_task_termination_gate": (
                 task == "reacher" and protocol.success_mode == "task-sustained"
+            ),
+            "reacher_termination_audit": (
+                dict(reacher_audit.record, ok=reacher_audit.ok())
+                if reacher_audit is not None
+                else None
             ),
             "total_before_serialization_seconds": time.perf_counter() - run_started,
         },
