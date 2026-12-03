@@ -208,7 +208,7 @@ def test_cli_v09_flags():
 
 def test_tree_provenance_digest_is_recomputed():
     prov = evaluation_runtime.tree_provenance()
-    assert prov["benchmark_version"] == "v1.0.0-dev"
+    assert prov["benchmark_version"] == "v1.0.0"
     assert prov["base_commit"] == "e8292bb0eb796f52220c061c2568ec1984a48011"
     assert (
         "runner.py" in prov["clear_lewm_files"] and len(prov["clear_lewm_digest"]) == 64

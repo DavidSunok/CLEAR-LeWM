@@ -299,7 +299,7 @@ def test_paired_random_result_requires_the_same_manifest(tmp_path):
 def test_paired_random_result_accepts_an_identical_run_identity(tmp_path):
     result = {
         "schema_version": "clear-lewm-result-v1",
-        "benchmark_version": "v1.0.0-dev",
+        "benchmark_version": "v1.0.0",
         "manifest_sha256": "same",
         "task": "cube",
         "protocol": {"name": "strict"},

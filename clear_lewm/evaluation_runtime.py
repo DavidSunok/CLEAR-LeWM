@@ -26,8 +26,8 @@ from pathlib import Path
 from . import causal_history_20261021 as causal_history
 from . import validator_20261021 as provenance
 
-BENCHMARK_VERSION = "v1.0.0-dev"
-BENCHMARK_LABEL = "CLEAR-LeWM v1.0.0 development"
+BENCHMARK_VERSION = "v1.0.0"
+BENCHMARK_LABEL = "CLEAR-LeWM v1.0.0"
 BASE_VERSION = "v0.8.0"
 BASE_COMMIT = "e8292bb0eb796f52220c061c2568ec1984a48011"
 TREE_ROOT = Path(__file__).resolve().parents[1]

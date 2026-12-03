@@ -1,9 +1,7 @@
-# CLEAR-LeWM v1.0.0 development evaluation
+# CLEAR-LeWM v1.0.0 reference evaluation
 
 Use the archived v0.9 protocol fields, causal history and 24 fixed manifests in
-`manifests/v0.9/`. A development run reports `benchmark_version=v1.0.0-dev`.
-Freeze the release evaluator and record its source digest before collecting
-numbers for the v1.0.0 table. Keep the v0.8 and v0.9 results under their original
+`manifests/v0.9/`. The evaluator reports `benchmark_version=v1.0.0` and records its source digest. Keep the v0.8 and v0.9 results under their original
 version labels.
 
 ## Default comparison
@@ -22,7 +20,6 @@ disjoint before describing a result as held out.
 | DINOv2 No-Proprio LeWM | Same public checkpoint identity as [the v0.8 audit](../results/v0.8/README.md) | PushT, Cube, TwoRoom | Same pure CEM |
 | GCBC Joint LeWM | Same public checkpoint identity as the v0.8 audit | PushT, Cube, TwoRoom | Same pure CEM |
 | SADL + INTACT | HF `checkpoints/intact/{four_task,single_task}`, epoch 1 | Four tasks, train seeds 3072/3073/3074 | Direct and Guarded A, separate rows |
-| SADL + LeWM | HF `checkpoints/lewm/{four_task,single_task}`, epoch 1 | Four tasks, train seeds 3072/3073/3074 | Pure CEM |
 
 SADL release weights, per-task action statistics and checksums are available in
 [DavidSunok/SADL at d44b6a0](https://huggingface.co/DavidSunok/SADL/tree/d44b6a05eeebe8e6c3440f038cb549b058c8c156).
@@ -36,10 +33,8 @@ Aggregate the three evaluation seeds per training seed before computing the
 mean and sample standard deviation across training seeds.
 
 The historical v0.8 reference and related-checkpoint coverage amounts to 84 runs
-(24 random, 24 official LeWM, 18 DINOv2 and 18 GCBC). The full SADL comparison
-above adds 432 runs (288 INTACT and 144 LeWM). Each run uses 100 manifest pairs.
-The first integration smoke should exercise one task, a paired random run and
-one representative checkpoint per controller before scaling up. Historical
+(24 random, 24 official LeWM, 18 DINOv2 and 18 GCBC). SADL + INTACT adds 288 runs for a total of 372. Each run uses 100 manifest pairs.
+Historical
 INTACT models can be re-evaluated for a version-to-version comparison when
 needed. The v1.0.0 SADL rows require their own public weights and new runs.
 
