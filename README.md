@@ -41,6 +41,34 @@
   <a href="checkpoints/official-v0.5.json"><strong>Checkpoints</strong></a>
 </p>
 
+## Results at a glance
+
+<p align="center">
+  <a href="assets/community_model_comparison_v08.png">
+    <img src="assets/community_model_comparison_v08.png" width="100%" alt="CLEAR v0.8 four-task comparison: task-specific INTACT E1 Direct and Guarded A alongside LeWM, DINOv2, and GCBC pure-CEM references in Moderate and Strict modes">
+  </a>
+</p>
+<p align="center">Single-task INTACT E1 (history). Red marks the best SR for each task and mode.</p>
+
+<p align="center">
+  <a href="assets/intact_unified_comparison_v08.png">
+    <img src="assets/intact_unified_comparison_v08.png" width="100%" alt="CLEAR v0.8 four-task comparison: unified shared-encoder INTACT E5 Direct and Guarded A alongside labeled single-task pure-CEM references in Moderate and Strict modes">
+  </a>
+</p>
+<p align="center">Unified INTACT E5. CEM references are single-task, not epoch-matched. <a href="results/v0.8/intact-inference.md">Protocol and seed statistics</a>.</p>
+
+## News
+
+- **2026-09-14** - Added [public INTACT Direct and Guarded A results](#independently-rerun-v08-checkpoints) on the frozen CLEAR v0.8 Moderate/Strict manifests (RTX 4090, three training seeds and three evaluation seeds).
+- **2026-09-13** - Added the [INTACT paper](https://arxiv.org/abs/2607.26056) citation for researchers building on CLEAR-LeWM's auditable evaluation.
+- **2026-09-09** - Merged [PR #7](https://github.com/DavidSunok/CLEAR-LeWM/pull/7) from [@ma-kjh](https://github.com/ma-kjh), adding configurable Adam and DINO-WM optimizer profiles, device-safe `stable-worldmodel==0.1.0` support, and deterministic planner regression tests while keeping CEM canonical.
+- **2026-08-28** - Released [v0.8.0](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.8.0), closing the Reacher action-repeat termination leak and publishing an audited 84-run RTX 4090 reference matrix with corrected documentation and media.
+- **2026-07-24** - Accepted the first community result submission in [PR #1](https://github.com/DavidSunok/CLEAR-LeWM/pull/1) from [@zerotul782231](https://github.com/zerotul782231), covering DINOv2 No-Proprio and GCBC Joint LeWM checkpoints under the frozen v0.5 protocol.
+- **2026-07-23** - Released [v0.5.1](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.5.1) with the complete three-seed, 48-run reference matrix after [v0.5.0](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.5.0) unified the benchmark around separate Moderate and Strict modes.
+- **2026-07-22** - Released [v0.3.0](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.3.0), introducing task-semantic completion rules, deterministic manifests, matched random controls, and task-specific audit guides.
+- **2026-07-21** - Released [v0.2.1](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.2.1) with audited FAST loading and explicit runtime modes after [v0.2.0](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.2.0) established the reproducible three-tier evaluation standard.
+- **2026-07-21** - Published [v0.1.0](https://github.com/DavidSunok/CLEAR-LeWM/releases/tag/v0.1.0), the initial four-task CLEAR-LeWM evaluation release with deterministic manifests, initial-success filtering, and paired random baselines.
+
 <p align="center">
   <a href="assets/showcase/clear_lewm_v08_overview_1080p.mp4">
     <img src="assets/showcase/clear_lewm_v08_overview_preview.gif" width="100%" alt="CLEAR-LeWM v0.8 Moderate and Strict overview">
@@ -65,14 +93,6 @@
 > Published comparisons use **solver batch size 1**. Batch 16 changes CEM
 > random-number ordering and is a development throughput mode, not a matched
 > reference setting.
-
-<p align="center">
-  <a href="https://davidsunok.github.io/CLEAR-LeWM/#results">
-    <img src="assets/community_model_comparison_v08.png" width="100%" alt="Matched v0.8 Moderate and Strict success rates for Official LeWM, DINOv2 No-Proprio LeWM, and GCBC Joint LeWM">
-  </a>
-</p>
-
-<p align="center"><sub>RTX 4090, seeds 0/1/42, 100 episodes each, pure CEM 300 x 30. Shared released tasks only.</sub></p>
 
 ## Why CLEAR-LeWM
 
@@ -211,6 +231,24 @@ clear-lewm evaluate \
 Canonical v0.8 reference runs use pure CEM with `--actor-warmstart off`; no
 alternative inference contract is mixed into the reference table.
 
+The upstream LeWM Adam planner can be selected explicitly with
+`--planner adam`. CLEAR applies a narrow compatibility adapter for
+`stable-worldmodel==0.1.0`: a full-horizon initialization is moved to the
+solver device before CUDA sample noise is added. Omitting `--planner` preserves
+the canonical CEM default. Alternative planners are experimental/non-reference
+profiles for robustness studies, not canonical v0.8 reference runs.
+
+`--planner dinowm-gd` applies DINO-WM's **optimizer profile to LeWM visual
+latents**: random-normal initialization, 1,000 manual SGD updates at learning
+rate 1, Gaussian action noise 0.003, and terminal visual-latent MSE with mean
+reduction. It does not reproduce the DINO-WM model: the adapter has neither the
+DINO encoder contract nor DINO-WM's proprioceptive objective. Actor-prior
+initialization is unsupported; an explicit `--actor-warmstart on` is rejected.
+The default `auto` setting resolves to `off` for this planner. Use `--n-steps`
+for shorter diagnostic runs. Result JSON records the initialization, source
+revision, model scope, finite-value checks, and aggregate solver runtime. No
+performance advantage is claimed.
+
 ## Audited FAST training I/O
 
 FAST is an optional derived reader, not a new dataset. It decodes once into
@@ -246,21 +284,32 @@ and topology. It does not imply independent reproduction or endorsement.
 
 ### Independently rerun v0.8 checkpoints
 
-The following related public checkpoints were rerun on the same RTX 4090
-stack as official LeWM. Values are mean +/- sample standard deviation over
-seeds 0, 1, and 42, with 100 episodes per seed. Neither release includes a
-Reacher checkpoint.
+This table compares **published models with their stated inference methods** on the same RTX 4090 CLEAR v0.8 Moderate/Strict manifests; it is not an actor-off, matched-compute model ablation. Official LeWM, DINOv2 No-Proprio LeWM, and GCBC Joint LeWM use pure CEM `300 x 30` (no actor prior). The three [public INTACT checkpoint families](https://huggingface.co/INTACT-JEPA/INTACT) use either Direct action prediction (no sampled search) or actor-guided **Guarded A `128 x 3`**. Each evaluation seed 0/1/42 contributes 100 episodes. LeWM/DINOv2/GCBC use the published checkpoint for each task; INTACT additionally averages training seeds 0/42/3072, with all three evaluation seeds per training seed.
 
-| Method | Task | Moderate | Strict |
-|---|---|---:|---:|
-| **DINOv2 No-Proprio LeWM** | PushT | 7.00 +/- 3.61% | 8.67 +/- 1.53% |
-|  | Cube | 44.67 +/- 2.52% | 13.00 +/- 3.00% |
-|  | TwoRoom | 43.67 +/- 8.96% | 25.67 +/- 2.08% |
-| **GCBC Joint LeWM** | PushT | 5.33 +/- 3.51% | 7.33 +/- 1.53% |
-|  | Cube | 17.67 +/- 6.43% | 3.67 +/- 2.08% |
-|  | TwoRoom | 16.00 +/- 3.00% | 6.67 +/- 1.15% |
+All entries are success rates (%). The macro is an equal-weight four-task mean, shown only for models with all four tasks. INTACT's +/- is the sample standard deviation across its three training-seed macro means; it is **not** the episode-level uncertainty or directly comparable to the three-evaluation-seed variation of the other models. DINOv2 and GCBC do not have released Reacher checkpoints.
 
-Full traces and hashes are included under [`results/v0.8/runs/`](results/v0.8/runs/).
+| Public checkpoint | Inference | Mode | PushT | Cube | Reacher | TwoRoom | Four-task macro |
+|---|---|---|---:|---:|---:|---:|---:|
+| Official LeWM | CEM 300 x 30 | Moderate | 86.67 | 50.33 | 79.67 | 83.00 | 74.92 |
+|  |  | Strict | 70.67 | 21.67 | 87.00 | 51.33 | 57.67 |
+| DINOv2 No-Proprio LeWM | CEM 300 x 30 | Moderate | 7.00 | 44.67 | - | 43.67 | - |
+|  |  | Strict | 8.67 | 13.00 | - | 25.67 | - |
+| GCBC Joint LeWM | CEM 300 x 30 | Moderate | 5.33 | 17.67 | - | 16.00 | - |
+|  |  | Strict | 7.33 | 3.67 | - | 6.67 | - |
+| [INTACT, task-specific E1 (history)](https://huggingface.co/INTACT-JEPA/INTACT/tree/main/INTACT) | Direct | Moderate | 89.56 | 100.00 | 98.22 | 96.89 | **96.17 +/- 0.60** |
+|  |  | Strict | 79.67 | 87.33 | 97.67 | 93.00 | **89.42 +/- 0.96** |
+|  | Guarded A 128 x 3 | Moderate | 93.89 | 99.22 | 95.89 | 96.78 | **96.44 +/- 0.50** |
+|  |  | Strict | 85.22 | 86.78 | 96.33 | 94.44 | **90.69 +/- 1.00** |
+| [INTACT, task-specific E1 (no previous action)](https://huggingface.co/INTACT-JEPA/INTACT/tree/main/INTACT-no-previous-action) | Direct | Moderate | 89.56 | 98.78 | 93.67 | 98.11 | **95.03 +/- 0.69** |
+|  |  | Strict | 76.33 | 84.33 | 96.11 | 96.67 | **88.36 +/- 0.46** |
+|  | Guarded A 128 x 3 | Moderate | 94.22 | 98.56 | 94.00 | 98.11 | **96.22 +/- 0.32** |
+|  |  | Strict | 82.11 | 83.44 | 96.89 | 96.00 | **89.61 +/- 0.84** |
+| [INTACT, unified E5](https://huggingface.co/INTACT-JEPA/INTACT/tree/main/INTACT-unified) | Direct | Moderate | 89.00 | 99.89 | 98.22 | 79.44 | **91.64 +/- 0.88** |
+|  |  | Strict | 76.00 | 91.67 | 98.78 | 53.00 | **79.86 +/- 2.96** |
+|  | Guarded A 128 x 3 | Moderate | 88.22 | 98.44 | 97.78 | 78.00 | **90.61 +/- 1.55** |
+|  |  | Strict | 70.33 | 91.11 | 98.33 | 73.11 | **83.22 +/- 1.13** |
+
+Direct uses a five-action receding horizon and the checkpoint-matched actor. The history-enabled actor receives only actions before the sampled start, then its own executed actions; the no-previous-action actor ignores that history channel. No current or future expert action is supplied. These are **CLEAR v0.8** scores, not Official Direct scores. Per-task variation and training-seed means for INTACT are in [the INTACT evaluation record](results/v0.8/intact-inference.md); the official/DINOv2/GCBC per-evaluation-seed variation, hashes, and episode traces are under [`results/v0.8/`](results/v0.8/).
 
 ### Historical v0.5 submissions
 
@@ -303,6 +352,22 @@ method card and is not mixed into this table.
 | [`docs/tasks/`](docs/tasks) | task objectives, gates, and reproduction commands |
 | [`scripts/build_v08_media.py`](scripts/build_v08_media.py) | synchronized GIF and 1080p overview generator |
 | [`tests/`](tests) | protocol, manifest, runtime, result, and submission regressions |
+
+## Citation
+
+If you find CLEAR-LeWM useful, please consider citing our
+[INTACT paper](https://arxiv.org/abs/2607.26056):
+
+```bibtex
+@misc{sun2026intact,
+  title         = {INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models},
+  author        = {Sun, Junhan and Zhao, Hao and Zhang, Guofeng},
+  year          = {2026},
+  eprint        = {2607.26056},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2607.26056}
+}
+```
 
 ## License and attribution
 
