@@ -196,6 +196,27 @@ Both modes reject polluted source windows and execute corrected swept-disk
 physics. Strict additionally requires a legal room crossing, goal-side arrival,
 and an 8 px endpoint. [Read the TwoRoom guide](docs/tasks/TWOROOM.md).
 
+### 05. Push-T Pro
+
+<p align="center"><img src="assets/pusht_pro/goals.gif" width="720" alt="Goals of 500 evaluation tasks each. In Push-T they bunch up in the centre and 91% have a near-copy in another training episode. In Push-T Pro they cover the whole table and none do."></p>
+
+Push-T Pro, made by Haddy Alchaer as part of
+[JEPA Dojo](https://github.com/halcdev/jepa-dojo) and described in
+[this article](https://haddyalchaer.com/pusht-pro), draws every start and goal
+uniformly over the whole table and ships goal-free play as its training data.
+It runs on its own simulator and grader, so its numbers are reported separately
+from the PushT columns above. The `pusht-pro` extra installs it, pinned to an
+upstream commit and unchanged.
+
+```bash
+pip install -e '.[pusht-pro]'
+python -m jepa_dojo.pusht_pro.play --out play.pt
+python -m jepa_dojo.pusht_pro.grade --policy jepa_dojo.pusht_pro.policies.random_moves --split dev
+```
+
+The rules, policy interface and baselines are in the
+[Push-T Pro README](https://github.com/halcdev/jepa-dojo/blob/main/jepa_dojo/pusht_pro/README.md).
+
 ## Quick start
 
 ```bash
@@ -372,5 +393,5 @@ If you find CLEAR-LeWM useful, please consider citing our
 ## License and attribution
 
 CLEAR-LeWM is MIT licensed. Upstream LeWM, stable-worldmodel, OGBench, DMC,
-Pymunk, MuJoCo, PLDM, and DINO-WM components remain under their own licenses
-and attribution requirements.
+Pymunk, MuJoCo, PLDM, DINO-WM, and Push-T Pro (JEPA Dojo) components remain
+under their own licenses and attribution requirements.
