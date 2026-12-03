@@ -227,10 +227,10 @@ python -m jepa_dojo.pusht_pro.grade --policy jepa_dojo.pusht_pro.policies.random
 The rules, policy interface and baselines are in the
 [Push-T Pro README](https://github.com/halcdev/jepa-dojo/blob/main/jepa_dojo/pusht_pro/README.md).
 
-## Quick start
+## Reproduce the published v0.8 results
 
 ```bash
-git clone --recurse-submodules https://github.com/DavidSunok/CLEAR-LeWM.git
+git clone --branch v0.8.0 --recurse-submodules https://github.com/DavidSunok/CLEAR-LeWM.git
 cd CLEAR-LeWM
 python -m venv .venv
 source .venv/bin/activate

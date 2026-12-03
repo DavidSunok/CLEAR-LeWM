@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 
 from .audit import audit_dataset
+from .evaluation_runtime import load_solver_spec
 from .manifests import generate_manifest, save_manifest
 from .metrics import load_success_trace, summarize_success
 from .protocols import PROTOCOLS, TASKS
 from .runner import PLANNERS, evaluate_manifest
-from .evaluation_runtime import load_solver_spec
 from .submissions import validate_submission
 
 
@@ -154,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--history-blocks",
         type=int,
         default=0,
-        help="previous action blocks the model conditions on (causal history; 0 = none)",
+        help="number of causal action-history blocks (default: 0)",
     )
     evaluate.add_argument(
         "--history-block-size",
@@ -169,7 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     evaluate.add_argument(
         "--solver-spec",
-        help="planner spec JSON (planners_20261021 format) applied to the solver config",
+        help="planner specification JSON in planners_20261021 format",
     )
     evaluate.add_argument("--random-results")
     evaluate.add_argument("--video-dir")

@@ -15,6 +15,7 @@ v0.9 = public v0.8.0 (e8292bb) plus:
     Moderate manifests written out; the loader requires every protocol field.
 Model specifics (runtime code, history length, INVERSE_* switches) come from the caller.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -32,19 +33,26 @@ BASE_COMMIT = "e8292bb0eb796f52220c061c2568ec1984a48011"
 TREE_ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_DIR = Path(__file__).resolve().parent
 PROVENANCE_FILE = TREE_ROOT / "CLEAR_V09_PROVENANCE.json"
-LEGACY_SWITCHES = ("INTACT_GUARDED_CEM", "INTACT_EVAL_ACTION_HISTORY", "INTACT_CLEAR_HISTORY")
+LEGACY_SWITCHES = (
+    "INTACT_GUARDED_CEM",
+    "INTACT_EVAL_ACTION_HISTORY",
+    "INTACT_CLEAR_HISTORY",
+)
 
 
 def reject_legacy_switches() -> None:
     for name in LEGACY_SWITCHES:
         if os.environ.get(name) not in (None, "", "0", "none"):
             raise ValueError(
-                f"{name} is not supported by CLEAR-LeWM: use --solver-spec / --history-blocks")
+                f"{name} is unsupported: use --solver-spec / --history-blocks"
+            )
 
 
 def tree_provenance() -> dict:
-    """Identity of the CLEAR code that actually runs (recomputed at every evaluation)."""
-    files = {p.name: provenance.sha256_file(p) for p in sorted(PACKAGE_DIR.glob("*.py"))}
+    """Compute the identity of the running evaluator."""
+    files = {
+        p.name: provenance.sha256_file(p) for p in sorted(PACKAGE_DIR.glob("*.py"))
+    }
     declared = {}
     if PROVENANCE_FILE.is_file():
         declared = json.loads(PROVENANCE_FILE.read_text())
@@ -77,14 +85,16 @@ def load_solver_spec(path) -> dict | None:
 
 
 def apply_solver_spec(cfg, spec: dict | None, inference_mode: str) -> None:
-    """Write a planner spec (planners_20261021 format) onto the composed solver config (open_dict)."""
+    """Apply a planners_20261021 spec to an open solver configuration."""
     if spec is None:
         return
     kind = spec.get("kind")
     if kind not in ("direct", "search"):
         raise ValueError(f"unknown planner kind {kind!r}")
     if (kind == "direct") != (inference_mode == "direct"):
-        raise ValueError(f"planner kind {kind} does not match inference mode {inference_mode}")
+        raise ValueError(
+            f"planner kind {kind} does not match inference mode {inference_mode}"
+        )
     if int(spec.get("batch_size", 1)) != 1:
         raise ValueError("solver batch size must be 1 (eval_rule_20261021 section 3)")
     if spec.get("target"):
@@ -99,28 +109,46 @@ def apply_solver_spec(cfg, spec: dict | None, inference_mode: str) -> None:
     cfg.solver.batch_size = 1
 
 
-def history_spec(history_blocks: int, history_block_size: int | None, action_block: int):
+def history_spec(
+    history_blocks: int, history_block_size: int | None, action_block: int
+):
     spec = causal_history.HistorySpec.from_dict(
-        {"n_blocks": int(history_blocks or 0), "block_size": history_block_size}, default_block_size=action_block)
+        {"n_blocks": int(history_blocks or 0), "block_size": history_block_size},
+        default_block_size=action_block,
+    )
     if spec.uses_history and spec.block_size != int(action_block):
-        raise ValueError(f"history block size {spec.block_size} != plan action_block {action_block} "
-                         "(exact block width required)")
+        raise ValueError(
+            f"history block size {spec.block_size} != plan action_block {action_block} "
+            "(exact block width required)"
+        )
     return spec
 
 
-def wrap_history(attached_policy, is_model: bool, dataset, episodes, start_steps, spec, placeholder: str):
+def wrap_history(
+    attached_policy,
+    is_model: bool,
+    dataset,
+    episodes,
+    start_steps,
+    spec,
+    placeholder: str,
+):
     """Causal history for history models, no action input for the others (rule (a))."""
     if not is_model:
         if spec.uses_history:
             raise ValueError("an action-history spec needs a model policy")
-        records = [{"env": i, "episode": int(e), "start_step": int(s), "padded_slots": 0}
-                   for i, (e, s) in enumerate(zip(episodes, start_steps))]
+        records = [
+            {"env": i, "episode": int(e), "start_step": int(s), "padded_slots": 0}
+            for i, (e, s) in enumerate(zip(episodes, start_steps))
+        ]
         return attached_policy, causal_history.protocol_record(spec), lambda: records
-    wrapped, record = causal_history.wrap_policy(attached_policy, dataset, episodes, start_steps, spec, placeholder)
+    wrapped, record = causal_history.wrap_policy(
+        attached_policy, dataset, episodes, start_steps, spec, placeholder
+    )
     return wrapped, record, wrapped.episode_records
 
 
-# ------------------------------------------------------------------ trace hooks (never scored)
+# Optional diagnostic trace hooks
 def load_trace_hooks():
     path = os.environ.get("EVAL20261021_TRACE_HOOKS")
     if not path:
@@ -131,12 +159,13 @@ def load_trace_hooks():
     return mod
 
 
-# ------------------------------------------------------------------ Reacher termination audit
+# Reacher termination audit
 class ReacherTerminationAudit:
     """Read-only audit of the v0.8 Reacher task-termination gate.
 
     dm_control's Environment.step/reset are wrapped for bookkeeping only (the original
-    methods run unchanged): inner dm-control steps, LAST timesteps, auto-reset steps, steps
+    methods run unchanged): inner dm-control steps, LAST timesteps, auto-reset steps,
+    steps
     whose task lacks CLEAR's gate flag, and terminations the gate suppressed (the task
     class's own get_termination, a pure read).  Restored by close().
     """
@@ -146,10 +175,18 @@ class ReacherTerminationAudit:
 
         self._control = control
         self._orig = (control.Environment.step, control.Environment.reset)
-        self.record = {"inner_steps": 0, "dmc_last_timesteps": 0, "dmc_autoreset_steps": 0,
-                       "gate_missing_steps": 0, "suppressed_task_terminations": 0,
-                       "episodes_with_suppressed_termination": 0, "env_resets": 0, "audit_errors": 0,
-                       "gate_at_evaluate_start": None, "gate_at_evaluate_end": None}
+        self.record = {
+            "inner_steps": 0,
+            "dmc_last_timesteps": 0,
+            "dmc_autoreset_steps": 0,
+            "gate_missing_steps": 0,
+            "suppressed_task_terminations": 0,
+            "episodes_with_suppressed_termination": 0,
+            "env_resets": 0,
+            "audit_errors": 0,
+            "gate_at_evaluate_start": None,
+            "gate_at_evaluate_end": None,
+        }
         rec, orig_step, orig_reset = self.record, self._orig[0], self._orig[1]
 
         def reset(env, *a, **k):
@@ -187,7 +224,15 @@ class ReacherTerminationAudit:
         out = []
         for wrapped in world.envs.envs:
             try:
-                out.append(bool(getattr(wrapped.unwrapped.env.task, "_clear_lewm_termination_disabled", False)))
+                out.append(
+                    bool(
+                        getattr(
+                            wrapped.unwrapped.env.task,
+                            "_clear_lewm_termination_disabled",
+                            False,
+                        )
+                    )
+                )
             except Exception as exc:  # noqa: BLE001
                 out.append(f"error: {type(exc).__name__}")
         return out
@@ -195,12 +240,20 @@ class ReacherTerminationAudit:
     def ok(self) -> bool:
         r = self.record
         gates = (r["gate_at_evaluate_start"] or []) + (r["gate_at_evaluate_end"] or [])
-        return bool(r["inner_steps"] > 0 and r["dmc_last_timesteps"] == 0 and r["dmc_autoreset_steps"] == 0
-                    and r["gate_missing_steps"] == 0 and gates and all(g is True for g in gates))
+        return bool(
+            r["inner_steps"] > 0
+            and r["dmc_last_timesteps"] == 0
+            and r["dmc_autoreset_steps"] == 0
+            and r["gate_missing_steps"] == 0
+            and gates
+            and all(g is True for g in gates)
+        )
 
     def close(self):
         self._control.Environment.step, self._control.Environment.reset = self._orig
 
 
 def source_roots(runtime_dir, upstream_dir) -> list[str]:
-    return [str(PACKAGE_DIR)] + [str(p) for p in (runtime_dir, upstream_dir) if p is not None]
+    return [str(PACKAGE_DIR)] + [
+        str(p) for p in (runtime_dir, upstream_dir) if p is not None
+    ]

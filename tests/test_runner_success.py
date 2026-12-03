@@ -320,8 +320,13 @@ def test_paired_random_result_accepts_an_identical_run_identity(tmp_path):
     result["benchmark_version"] = "v0.8"
     path.write_text(json.dumps(result))
     with pytest.raises(ValueError, match="benchmark_version"):
-        _load_paired_random_trace(path, manifest_sha256="same", task="cube",
-                                  protocol_name="strict", policy_seed=7)
+        _load_paired_random_trace(
+            path,
+            manifest_sha256="same",
+            task="cube",
+            protocol_name="strict",
+            policy_seed=7,
+        )
 
 
 def test_actor_warmstart_cli_is_explicit_and_defaults_to_auto():

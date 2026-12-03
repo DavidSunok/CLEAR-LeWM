@@ -11,6 +11,8 @@ from types import MethodType
 
 import numpy as np
 
+from . import evaluation_runtime
+from . import validator_20261021 as provenance
 from .datasets import file_sha256, metadata_fingerprint
 from .environment import collect_environment, require_official_stable_worldmodel
 from .manifests import load_manifest
@@ -23,8 +25,6 @@ from .tasks import (
     reacher_joint_error,
 )
 from .tworoom_runtime import install_topology_success, topology_audit_records
-from . import evaluation_runtime
-from . import validator_20261021 as provenance
 
 OFFICIAL_DATASETS = {
     "pusht": "pusht_expert_train",
@@ -224,7 +224,9 @@ def _normalization_row_mask(dataset, episodes: np.ndarray) -> tuple[str, np.ndar
             )
         missing = np.setdiff1d(episodes, episode_column[mask])
         if missing.size:
-            raise ValueError(f"Normalization episode ids absent from dataset: {missing.tolist()}")
+            raise ValueError(
+                f"Normalization episode ids absent from dataset: {missing.tolist()}"
+            )
         return column, mask
     raise ValueError("Dataset has no episode column (episode_idx or ep_idx)")
 
@@ -675,7 +677,9 @@ def evaluate_manifest(
             cfg.solver.batch_size = int(solver_batch_size)
         if policy != "random":
             evaluation_runtime.apply_solver_spec(cfg, solver_spec, inference_mode)
-    history = evaluation_runtime.history_spec(history_blocks, history_block_size, int(cfg.plan_config.action_block))
+    history = evaluation_runtime.history_spec(
+        history_blocks, history_block_size, int(cfg.plan_config.action_block)
+    )
     trace_hooks = evaluation_runtime.load_trace_hooks()
 
     transform = {
@@ -786,7 +790,9 @@ def evaluate_manifest(
         )
         cost_counter = provenance.CostCallCounter(model)
         if trace_hooks is not None and not trace_hooks.install_model(model):
-            raise RuntimeError("trace hooks requested but could not be installed on the model")
+            raise RuntimeError(
+                "trace hooks requested but could not be installed on the model"
+            )
         plan_config = swm.PlanConfig(**cfg.plan_config)
         solver = hydra.utils.instantiate(cfg.solver, model=model)
         attached_policy = swm.policy.WorldModelPolicy(
@@ -799,8 +805,14 @@ def evaluate_manifest(
     episodes = [pair["episode_id"] for pair in manifest["pairs"]]
     start_steps = [pair["start_step"] for pair in manifest["pairs"]]
     attached_policy, history_record, episode_records = evaluation_runtime.wrap_history(
-        attached_policy, policy != "random", dataset, episodes, start_steps, history,
-        no_history_placeholder)
+        attached_policy,
+        policy != "random",
+        dataset,
+        episodes,
+        start_steps,
+        history,
+        no_history_placeholder,
+    )
     if trace_hooks is not None and history.uses_history:
         trace_hooks.install_history(type(attached_policy))
     reacher_audit = (
@@ -823,7 +835,9 @@ def evaluate_manifest(
             )
         world.set_policy(attached_policy)
         if reacher_audit is not None:
-            reacher_audit.record["gate_at_evaluate_start"] = reacher_audit.gate_state(world)
+            reacher_audit.record["gate_at_evaluate_start"] = reacher_audit.gate_state(
+                world
+            )
         numerics_start = provenance.numerics_snapshot()
         evaluation_started = time.perf_counter()
         raw_metrics = world.evaluate(
@@ -838,7 +852,9 @@ def evaluate_manifest(
         evaluation_seconds = time.perf_counter() - evaluation_started
         numerics_end = provenance.numerics_snapshot()
         if reacher_audit is not None:
-            reacher_audit.record["gate_at_evaluate_end"] = reacher_audit.gate_state(world)
+            reacher_audit.record["gate_at_evaluate_end"] = reacher_audit.gate_state(
+                world
+            )
     finally:
         if reacher_audit is not None:
             reacher_audit.close()

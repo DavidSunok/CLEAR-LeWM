@@ -28,6 +28,7 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = [
+  "omegaconf>=2.3,<3",
   "hdf5plugin>=4.4",
   "pillow>=10",
   "pytest>=8.0",
@@ -68,3 +69,8 @@ extend-exclude = ["third_party"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
+
+# These dated modules are shared verbatim with the archived protocol packages.
+[tool.ruff.lint.per-file-ignores]
+"clear_lewm/causal_history_20261021.py" = ["E501", "UP037"]
+"clear_lewm/validator_20261021.py" = ["E501", "I001"]
