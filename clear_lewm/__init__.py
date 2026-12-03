@@ -3,4 +3,4 @@
 from .protocols import PRIMARY_PROTOCOLS, PROTOCOLS, ProtocolSpec, get_protocol
 
 __all__ = ["PRIMARY_PROTOCOLS", "PROTOCOLS", "ProtocolSpec", "get_protocol"]
-__version__ = "0.9.0"
+__version__ = "1.0.0.dev0"

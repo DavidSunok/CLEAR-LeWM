@@ -299,6 +299,7 @@ def test_paired_random_result_requires_the_same_manifest(tmp_path):
 def test_paired_random_result_accepts_an_identical_run_identity(tmp_path):
     result = {
         "schema_version": "clear-lewm-result-v1",
+        "benchmark_version": "v1.0.0-dev",
         "manifest_sha256": "same",
         "task": "cube",
         "protocol": {"name": "strict"},
@@ -316,6 +317,11 @@ def test_paired_random_result_accepts_an_identical_run_identity(tmp_path):
         policy_seed=7,
     )
     assert trace == [False, True]
+    result["benchmark_version"] = "v0.8"
+    path.write_text(json.dumps(result))
+    with pytest.raises(ValueError, match="benchmark_version"):
+        _load_paired_random_trace(path, manifest_sha256="same", task="cube",
+                                  protocol_name="strict", policy_seed=7)
 
 
 def test_actor_warmstart_cli_is_explicit_and_defaults_to_auto():

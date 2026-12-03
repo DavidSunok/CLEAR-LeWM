@@ -41,6 +41,16 @@
   <a href="checkpoints/official-v0.5.json"><strong>Checkpoints</strong></a>
 </p>
 
+## v1.0.0 in development
+
+The development evaluator inherits the archived v0.9 causal action history, explicit
+protocol fields and per-episode provenance. Use the 24 manifests in `manifests/v0.9/`
+for the initial reruns. See the [v1.0 evaluation matrix](docs/V1_EVALUATION.md).
+The reference tables below report their original versions.
+
+- [@kws0402](https://github.com/kws0402) contributed episode-scoped normalization in [PR #9](https://github.com/DavidSunok/CLEAR-LeWM/pull/9). Pass `--normalization-episodes FILE` to fit on the listed episode IDs. Keep these results in a separately labeled comparison.
+- Haddy Alchaer ([@halcdev](https://github.com/halcdev)) contributed the optional [Push-T Pro task](#05-push-t-pro) from JEPA Dojo in [PR #10](https://github.com/DavidSunok/CLEAR-LeWM/pull/10). It uses its own simulator and grader.
+
 ## Results at a glance
 
 <p align="center">

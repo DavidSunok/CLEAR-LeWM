@@ -25,8 +25,8 @@ from pathlib import Path
 from . import causal_history_20261021 as causal_history
 from . import validator_20261021 as provenance
 
-BENCHMARK_VERSION = "v0.9"
-BENCHMARK_LABEL = "CLEAR-LeWM v0.9 (RTX 4090)"
+BENCHMARK_VERSION = "v1.0.0-dev"
+BENCHMARK_LABEL = "CLEAR-LeWM v1.0.0 development"
 BASE_VERSION = "v0.8.0"
 BASE_COMMIT = "e8292bb0eb796f52220c061c2568ec1984a48011"
 TREE_ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +39,7 @@ def reject_legacy_switches() -> None:
     for name in LEGACY_SWITCHES:
         if os.environ.get(name) not in (None, "", "0", "none"):
             raise ValueError(
-                f"{name} is not supported by CLEAR-LeWM v0.9: use --solver-spec / --history-blocks")
+                f"{name} is not supported by CLEAR-LeWM: use --solver-spec / --history-blocks")
 
 
 def tree_provenance() -> dict:
@@ -53,8 +53,8 @@ def tree_provenance() -> dict:
         "benchmark_label": BENCHMARK_LABEL,
         "base_version": BASE_VERSION,
         "base_commit": BASE_COMMIT,
-        "patch_sha256": declared.get("patch_sha256"),
-        "declared_clear_lewm_digest": declared.get("clear_lewm_digest"),
+        "v09_patch_sha256": declared.get("patch_sha256"),
+        "v09_source_digest": declared.get("clear_lewm_digest"),
         "clear_lewm_digest": provenance.digest_of(files),
         "clear_lewm_files": files,
     }

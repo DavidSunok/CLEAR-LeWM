@@ -9,7 +9,7 @@ import pytest
 from omegaconf import OmegaConf, open_dict
 
 from clear_lewm import causal_history_20261021 as ch
-from clear_lewm import v09
+from clear_lewm import evaluation_runtime
 from clear_lewm.cli import build_parser
 from clear_lewm.protocols import protocol_from_dict
 
@@ -56,7 +56,7 @@ GUARDED_A = {"kind": "search", "config": "timed_cem", "target": "abcd_solvers.Gu
 def test_guarded_a_spec_reproduces_the_v08_guarded_cem_hook():
     cfg = _cfg()
     with open_dict(cfg):
-        v09.apply_solver_spec(cfg, GUARDED_A, "cem")
+        evaluation_runtime.apply_solver_spec(cfg, GUARDED_A, "cem")
     hook = {"_target_": "abcd_solvers.GuardedCEMSolver", "num_samples": 128, "n_steps": 3, "topk": 16,
             "var_scale": 0.25, "update_alpha": 1.0, "std_floor": 0.0001, "std_cap": 10.0, "actor_covariance": False,
             "actor_cov_target_rms": 0.25, "actor_cov_min": 0.05, "actor_cov_max": 0.5, "trust_lambda": 0.0,
@@ -70,35 +70,35 @@ def test_solver_spec_checks():
     cfg = _cfg()
     with open_dict(cfg):
         with pytest.raises(ValueError):
-            v09.apply_solver_spec(cfg, dict(GUARDED_A, batch_size=16), "cem")
+            evaluation_runtime.apply_solver_spec(cfg, dict(GUARDED_A, batch_size=16), "cem")
         with pytest.raises(ValueError):
-            v09.apply_solver_spec(cfg, GUARDED_A, "direct")
+            evaluation_runtime.apply_solver_spec(cfg, GUARDED_A, "direct")
         direct = {"kind": "direct", "target": "prior_only_solver.PriorOnlySolver", "batch_size": 1, "extra": {}}
-        v09.apply_solver_spec(cfg, direct, "direct")
+        evaluation_runtime.apply_solver_spec(cfg, direct, "direct")
     assert cfg.solver._target_ == "prior_only_solver.PriorOnlySolver" and cfg.solver.num_samples == 300
 
 
 def test_legacy_switches_are_rejected(monkeypatch):
-    v09.reject_legacy_switches()
+    evaluation_runtime.reject_legacy_switches()
     monkeypatch.setenv("INTACT_GUARDED_CEM", "1")
     with pytest.raises(ValueError):
-        v09.reject_legacy_switches()
+        evaluation_runtime.reject_legacy_switches()
 
 
 def test_history_spec_requires_exact_block_width():
-    assert v09.history_spec(0, None, 5).uses_history is False
-    assert v09.history_spec(2, None, 5).slots == 10
+    assert evaluation_runtime.history_spec(0, None, 5).uses_history is False
+    assert evaluation_runtime.history_spec(2, None, 5).slots == 10
     with pytest.raises(ValueError):
-        v09.history_spec(1, 4, 5)
+        evaluation_runtime.history_spec(1, 4, 5)
 
 
 def test_random_policy_records_without_history():
-    policy, record, episodes = v09.wrap_history(object(), False, None, [3, 4], [0, 9], v09.history_spec(0, None, 5), "nan")
+    policy, record, episodes = evaluation_runtime.wrap_history(object(), False, None, [3, 4], [0, 9], evaluation_runtime.history_spec(0, None, 5), "nan")
     assert record["mode"] == "none"
     assert episodes() == [{"env": 0, "episode": 3, "start_step": 0, "padded_slots": 0},
                           {"env": 1, "episode": 4, "start_step": 9, "padded_slots": 0}]
     with pytest.raises(ValueError):
-        v09.wrap_history(object(), False, None, [3], [0], v09.history_spec(1, None, 5), "nan")
+        evaluation_runtime.wrap_history(object(), False, None, [3], [0], evaluation_runtime.history_spec(1, None, 5), "nan")
 
 
 def test_cli_v09_flags():
@@ -110,12 +110,14 @@ def test_cli_v09_flags():
 
 
 def test_tree_provenance_digest_is_recomputed():
-    prov = v09.tree_provenance()
-    assert prov["benchmark_label"] == "CLEAR-LeWM v0.9 (RTX 4090)"
+    prov = evaluation_runtime.tree_provenance()
+    assert prov["benchmark_version"] == "v1.0.0-dev"
     assert prov["base_commit"] == "e8292bb0eb796f52220c061c2568ec1984a48011"
     assert "runner.py" in prov["clear_lewm_files"] and len(prov["clear_lewm_digest"]) == 64
-    if prov["declared_clear_lewm_digest"] is not None:
-        assert prov["declared_clear_lewm_digest"] == prov["clear_lewm_digest"]
+    assert prov["v09_source_digest"] != prov["clear_lewm_digest"]
+    import hashlib
+    runner = ROOT / "clear_lewm" / "runner.py"
+    assert prov["clear_lewm_files"]["runner.py"] == hashlib.sha256(runner.read_bytes()).hexdigest()
 
 
 def test_shared_history_module_is_the_package_copy():

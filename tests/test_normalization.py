@@ -79,6 +79,8 @@ def test_episode_column_fallback_and_errors():
     assert mask.tolist() == [False, False, False, True, True, True]
     with pytest.raises(ValueError, match="No dataset rows"):
         _normalization_row_mask(renamed, np.asarray([99]))
+    with pytest.raises(ValueError, match="absent from dataset"):
+        _normalization_row_mask(renamed, np.asarray([7, 99]))
     with pytest.raises(ValueError, match="no episode column"):
         _normalization_row_mask(
             _ArrayDataset({"action": np.zeros((2, 1))}), np.asarray([0])
@@ -92,7 +94,7 @@ def test_load_normalization_episodes(tmp_path: Path):
     as_object = tmp_path / "object.json"
     as_object.write_text(json.dumps({"episodes": [5, 4]}))
     np.testing.assert_array_equal(_load_normalization_episodes(as_object), [4, 5])
-    for bad in ([], {"other": [1]}, 5):
+    for bad in ([], {"other": [1]}, 5, [True], [1.5]):
         path = tmp_path / "bad.json"
         path.write_text(json.dumps(bad))
         with pytest.raises(ValueError):

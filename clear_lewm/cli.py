@@ -9,7 +9,7 @@ from .manifests import generate_manifest, save_manifest
 from .metrics import load_success_trace, summarize_success
 from .protocols import PROTOCOLS, TASKS
 from .runner import PLANNERS, evaluate_manifest
-from .v09 import load_solver_spec
+from .evaluation_runtime import load_solver_spec
 from .submissions import validate_submission
 
 

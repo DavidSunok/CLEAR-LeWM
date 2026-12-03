@@ -23,7 +23,7 @@ from .tasks import (
     reacher_joint_error,
 )
 from .tworoom_runtime import install_topology_success, topology_audit_records
-from . import v09
+from . import evaluation_runtime
 from . import validator_20261021 as provenance
 
 OFFICIAL_DATASETS = {
@@ -33,8 +33,8 @@ OFFICIAL_DATASETS = {
     "cube": "ogbench/cube_single_expert",
 }
 
-BENCHMARK_VERSION = v09.BENCHMARK_VERSION
-BENCHMARK_LABEL = v09.BENCHMARK_LABEL
+BENCHMARK_VERSION = evaluation_runtime.BENCHMARK_VERSION
+BENCHMARK_LABEL = evaluation_runtime.BENCHMARK_LABEL
 PLANNERS = ("cem", "adam", "dinowm-gd")
 
 
@@ -175,6 +175,7 @@ def _load_paired_random_trace(
         raise ValueError("Paired random results must be a CLEAR result JSON object")
     expected = {
         "schema_version": "clear-lewm-result-v1",
+        "benchmark_version": BENCHMARK_VERSION,
         "manifest_sha256": manifest_sha256,
         "task": task,
         "policy_seed": policy_seed,
@@ -204,7 +205,9 @@ def _load_normalization_episodes(path: str | Path) -> np.ndarray:
             "normalization episodes must be a non-empty JSON list of episode ids "
             'or an object {"episodes": [...]}'
         )
-    return np.asarray(sorted({int(episode) for episode in payload}))
+    if any(type(episode) is not int for episode in payload):
+        raise ValueError("normalization episode ids must be integers")
+    return np.asarray(sorted(set(payload)))
 
 
 def _normalization_row_mask(dataset, episodes: np.ndarray) -> tuple[str, np.ndarray]:
@@ -219,6 +222,9 @@ def _normalization_row_mask(dataset, episodes: np.ndarray) -> tuple[str, np.ndar
             raise ValueError(
                 "No dataset rows belong to the requested normalization episodes"
             )
+        missing = np.setdiff1d(episodes, episode_column[mask])
+        if missing.size:
+            raise ValueError(f"Normalization episode ids absent from dataset: {missing.tolist()}")
         return column, mask
     raise ValueError("Dataset has no episode column (episode_idx or ep_idx)")
 
@@ -564,9 +570,11 @@ def evaluate_manifest(
     normalization_episodes: str | Path | None = None,
 ) -> dict:
     run_started = time.perf_counter()
-    v09.reject_legacy_switches()
+    evaluation_runtime.reject_legacy_switches()
     if inference_mode not in {"cem", "direct"}:
         raise ValueError(f"Unknown inference mode: {inference_mode}")
+    if solver_spec is not None and planner != "cem":
+        raise ValueError("Use either --solver-spec or an alternate --planner")
     if planner not in PLANNERS:
         raise ValueError(
             f"Unknown planner: {planner}. Expected one of: {', '.join(PLANNERS)}"
@@ -666,9 +674,9 @@ def evaluate_manifest(
                 raise ValueError("solver_batch_size must be at least 1")
             cfg.solver.batch_size = int(solver_batch_size)
         if policy != "random":
-            v09.apply_solver_spec(cfg, solver_spec, inference_mode)
-    history = v09.history_spec(history_blocks, history_block_size, int(cfg.plan_config.action_block))
-    trace_hooks = v09.load_trace_hooks()
+            evaluation_runtime.apply_solver_spec(cfg, solver_spec, inference_mode)
+    history = evaluation_runtime.history_spec(history_blocks, history_block_size, int(cfg.plan_config.action_block))
+    trace_hooks = evaluation_runtime.load_trace_hooks()
 
     transform = {
         "pixels": _image_transform(cfg.eval.img_size),
@@ -790,13 +798,13 @@ def evaluate_manifest(
 
     episodes = [pair["episode_id"] for pair in manifest["pairs"]]
     start_steps = [pair["start_step"] for pair in manifest["pairs"]]
-    attached_policy, history_record, episode_records = v09.wrap_history(
+    attached_policy, history_record, episode_records = evaluation_runtime.wrap_history(
         attached_policy, policy != "random", dataset, episodes, start_steps, history,
         no_history_placeholder)
     if trace_hooks is not None and history.uses_history:
         trace_hooks.install_history(type(attached_policy))
     reacher_audit = (
-        v09.ReacherTerminationAudit()
+        evaluation_runtime.ReacherTerminationAudit()
         if task == "reacher" and protocol.success_mode == "task-sustained"
         else None
     )
@@ -887,7 +895,7 @@ def evaluate_manifest(
         "schema_version": "clear-lewm-result-v1",
         "benchmark_version": BENCHMARK_VERSION,
         "benchmark_label": BENCHMARK_LABEL,
-        "clear_v09": v09.tree_provenance(),
+        "evaluator_provenance": evaluation_runtime.tree_provenance(),
         "task": task,
         "protocol": protocol.to_dict(),
         "policy": policy_label or policy,
@@ -951,7 +959,7 @@ def evaluate_manifest(
         "numerics_end": numerics_end,
         "process": provenance.process_snapshot(),
         "imported_sources": provenance.imported_sources(
-            v09.source_roots(runtime_dir, upstream_dir)
+            evaluation_runtime.source_roots(runtime_dir, upstream_dir)
         ),
         "trace_hooks": trace_hooks is not None,
         "metrics": summary,
