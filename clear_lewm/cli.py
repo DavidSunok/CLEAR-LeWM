@@ -131,6 +131,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="PyTorch float32 matmul mode; unset preserves the runtime default",
     )
     evaluate.add_argument(
+        "--normalization-episodes",
+        help=(
+            "JSON list of episode ids whose rows fit the action/proprio/state "
+            "normalization statistics; default fits on the whole evaluation dataset"
+        ),
+    )
+    evaluate.add_argument(
         "--strict-checkpoint",
         action="store_true",
         help="fail when checkpoint keys are missing or unexpected",
@@ -243,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
             history_block_size=args.history_block_size,
             no_history_placeholder=args.no_history_placeholder,
             solver_spec=load_solver_spec(args.solver_spec),
+            normalization_episodes=args.normalization_episodes,
         )
         print(json.dumps(result["metrics"], indent=2, sort_keys=True))
         return 0
