@@ -31,6 +31,10 @@ a stable URL, revision, license, and SHA-256 where applicable.
 Authors may request the first two levels. Only maintainers assign
 `maintainer-verified` after reproduction.
 
+## Versioned community registry
+
+The community validator in this release accepts the v0.5 and v0.8 submission schemas. The maintained [v1.0.0 evaluation matrix](../results/v1.0.0/README.md) has its own versioned records.
+
 ## Fixed comparison contract
 
 Current submissions must use:

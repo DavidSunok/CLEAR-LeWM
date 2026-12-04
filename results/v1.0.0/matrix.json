@@ -1,0 +1,3722 @@
+[
+ {
+  "family": "random",
+  "id": "random-cube-moderate-0",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-cube-moderate-0",
+  "policy": "random/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-moderate-0",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-cube-moderate-0",
+  "policy": "official/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-moderate-0",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-moderate-0",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-moderate-0",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-moderate-0",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-moderate-0",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-0",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-reacher-moderate-0",
+  "policy": "random/reacher/weights.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-reacher-moderate-0",
+  "policy": "official/reacher/weights.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-0",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-pusht-moderate-0",
+  "policy": "random/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-pusht-moderate-0",
+  "policy": "official/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-moderate-0",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-moderate-0",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-moderate-0",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-0",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "random",
+  "id": "random-cube-strict-0",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-cube-strict-0",
+  "policy": "random/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-strict-0",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-cube-strict-0",
+  "policy": "official/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-strict-0",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-strict-0",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-strict-0",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-strict-0",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-strict-0",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-strict-0",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-tworoom-strict-0",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-strict-0",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-tworoom-strict-0",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-strict-0",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-strict-0",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-strict-0",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-strict-0",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-0",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-strict-0",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-reacher-strict-0",
+  "policy": "random/reacher/weights.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-strict-0",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-reacher-strict-0",
+  "policy": "official/reacher/weights.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-strict-0",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-strict-0",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-pusht-strict-0",
+  "policy": "random/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-strict-0",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-pusht-strict-0",
+  "policy": "official/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-strict-0",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-strict-0",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-strict-0",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-strict-0",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-strict-0",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-strict-0",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 0,
+  "task": "pusht"
+ },
+ {
+  "family": "random",
+  "id": "random-cube-moderate-1",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-cube-moderate-1",
+  "policy": "random/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-moderate-1",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-cube-moderate-1",
+  "policy": "official/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-moderate-1",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-moderate-1",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-moderate-1",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-moderate-1",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-moderate-1",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-1",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-reacher-moderate-1",
+  "policy": "random/reacher/weights.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-reacher-moderate-1",
+  "policy": "official/reacher/weights.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-1",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-pusht-moderate-1",
+  "policy": "random/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-pusht-moderate-1",
+  "policy": "official/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-moderate-1",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-moderate-1",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-moderate-1",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-1",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "random",
+  "id": "random-cube-strict-1",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-cube-strict-1",
+  "policy": "random/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-strict-1",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-cube-strict-1",
+  "policy": "official/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-strict-1",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-strict-1",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-strict-1",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-strict-1",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-strict-1",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-strict-1",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-tworoom-strict-1",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-strict-1",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-tworoom-strict-1",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-strict-1",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-strict-1",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-strict-1",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-strict-1",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-1",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-strict-1",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-reacher-strict-1",
+  "policy": "random/reacher/weights.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-strict-1",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-reacher-strict-1",
+  "policy": "official/reacher/weights.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-strict-1",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-strict-1",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-pusht-strict-1",
+  "policy": "random/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-strict-1",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-pusht-strict-1",
+  "policy": "official/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-strict-1",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-strict-1",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-strict-1",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-strict-1",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-strict-1",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-strict-1",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 1,
+  "task": "pusht"
+ },
+ {
+  "family": "random",
+  "id": "random-cube-moderate-42",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-cube-moderate-42",
+  "policy": "random/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-moderate-42",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-cube-moderate-42",
+  "policy": "official/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-moderate-42",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-moderate-42",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-moderate-42",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-moderate-42",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-moderate-42",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-moderate-42",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-reacher-moderate-42",
+  "policy": "random/reacher/weights.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-reacher-moderate-42",
+  "policy": "official/reacher/weights.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-moderate-42",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "random",
+  "paired": "random-pusht-moderate-42",
+  "policy": "random/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "official",
+  "paired": "random-pusht-moderate-42",
+  "policy": "official/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-moderate-42",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-moderate-42",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-moderate-42",
+  "mode": "moderate",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-moderate-42",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "random",
+  "id": "random-cube-strict-42",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-cube-strict-42",
+  "policy": "random/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "official",
+  "id": "official-cube-strict-42",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-cube-strict-42",
+  "policy": "official/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-cube-strict-42",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-cube-strict-42",
+  "policy": "dinov2-no-proprio-lewm/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-cube-strict-42",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-cube-strict-42",
+  "policy": "gcbc-joint-lewm/cube/weights.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/four_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3072/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3073/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-cube-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-cube-strict-42",
+  "policy": "intact/single_task/seed3074/cube/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "cube"
+ },
+ {
+  "family": "random",
+  "id": "random-tworoom-strict-42",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-tworoom-strict-42",
+  "policy": "random/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "official",
+  "id": "official-tworoom-strict-42",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-tworoom-strict-42",
+  "policy": "official/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-tworoom-strict-42",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-tworoom-strict-42",
+  "policy": "dinov2-no-proprio-lewm/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-tworoom-strict-42",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-tworoom-strict-42",
+  "policy": "gcbc-joint-lewm/tworoom/weights.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-tworoom-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-tworoom-strict-42",
+  "policy": "intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "tworoom"
+ },
+ {
+  "family": "random",
+  "id": "random-reacher-strict-42",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-reacher-strict-42",
+  "policy": "random/reacher/weights.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "official",
+  "id": "official-reacher-strict-42",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-reacher-strict-42",
+  "policy": "official/reacher/weights.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-reacher-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-reacher-strict-42",
+  "policy": "intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "reacher"
+ },
+ {
+  "family": "random",
+  "id": "random-pusht-strict-42",
+  "mode": "strict",
+  "model": "random",
+  "paired": "random-pusht-strict-42",
+  "policy": "random/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "official",
+  "id": "official-pusht-strict-42",
+  "mode": "strict",
+  "model": "official",
+  "paired": "random-pusht-strict-42",
+  "policy": "official/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "dinov2-no-proprio-lewm",
+  "id": "dinov2-no-proprio-lewm-pusht-strict-42",
+  "mode": "strict",
+  "model": "dinov2-no-proprio-lewm",
+  "paired": "random-pusht-strict-42",
+  "policy": "dinov2-no-proprio-lewm/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "gcbc-joint-lewm",
+  "id": "gcbc-joint-lewm-pusht-strict-42",
+  "mode": "strict",
+  "model": "gcbc-joint-lewm",
+  "paired": "random-pusht-strict-42",
+  "policy": "gcbc-joint-lewm/pusht/weights.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3072-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3072-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3072-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3073-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3073-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3073-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-four_task-3074-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-four_task-3074-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-four_task-3074-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3072-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3072-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3072-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3073-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3073-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3073-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "direct",
+  "id": "intact-single_task-3074-direct-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-direct",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ },
+ {
+  "family": "guarded_a",
+  "id": "intact-single_task-3074-guarded_a-pusht-strict-42",
+  "mode": "strict",
+  "model": "intact-single_task-3074-guarded_a",
+  "paired": "random-pusht-strict-42",
+  "policy": "intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+  "seed": 42,
+  "task": "pusht"
+ }
+]

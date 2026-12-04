@@ -210,11 +210,22 @@ select {
 }
 
 .hero h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: clamp(6px, 1vw, 14px);
   max-width: 900px;
   margin: 0;
   font-size: 76px;
   line-height: 0.98;
   letter-spacing: 0;
+}
+
+.hero-version {
+  color: #9ce7dc;
+  font-size: clamp(12px, 1.5vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .hero-lead {
@@ -1815,7 +1826,7 @@ code {
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: min(40px, 11.7vw);
   }
 
   .hero-copy {

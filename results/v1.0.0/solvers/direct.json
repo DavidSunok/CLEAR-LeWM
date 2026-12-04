@@ -1,0 +1,1 @@
+{"kind": "direct", "config": "cem", "target": "prior_only_solver.PriorOnlySolver", "batch_size": 1, "actor_warmstart": true, "extra": {}, "name": "direct"}

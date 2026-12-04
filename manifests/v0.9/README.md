@@ -1,12 +1,12 @@
-# CLEAR-LeWM v0.8 canonical manifests
+# Frozen manifests for CLEAR-LeWM v1.0.0
 
-v0.8 keeps the v0.5 pair selection and task predicates, and adds the versioned
+The v0.9 snapshot used for v1.0.0 keeps the historical pair selection and task predicates, and adds the versioned
 Reacher runtime correction that prevents dm-control from auto-resetting inside
 an action-repeat before CLEAR scores the external policy step. It contains two
 complementary protocols for all four tasks and three fixed evaluation seeds:
 
 ```text
-manifests/v0.8/<task>/<moderate|strict>-seed<0|1|42>-n100.json
+manifests/v0.9/<task>/<moderate|strict>-seed<0|1|42>-n100.json
 ```
 
 **Moderate** minimally repairs the released evaluation: pre-solved pairs are

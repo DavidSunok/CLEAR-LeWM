@@ -3,8 +3,7 @@
 > **Moderate preserves LeWM's full goal-state predicate. Strict scores only the
 > T block under a tighter pose gate.**
 
-[Back to the task contracts](../../README.md#two-auditable-modes) | [Normative
-v0.5 specification](../../EVALUATION_SPEC.md)
+[Back to the task contracts](../../README.md#two-auditable-modes) | [v1.0.0 evaluation](../V1_EVALUATION.md) | [Task specification](../../EVALUATION_SPEC_V08.md)
 
 ## Task and evaluation flow
 
@@ -21,7 +20,7 @@ success.
 
 ## Gates
 
-| Gate | v0.5 Moderate | v0.5 Strict |
+| Gate | v1.0.0 Moderate | v1.0.0 Strict |
 |---|---|---|
 | Position state | pusher + T block, `||state[:4]-goal[:4]|| < 20 px` | T block only, `< 10 px` |
 | T orientation | shortest wrapped error `< 20 deg` | shortest wrapped error `< 10 deg` |
@@ -41,19 +40,19 @@ object-masked, or task-aware.
 
 ## Official reference
 
-- Moderate seeds 0/1/42: official LeWM **84/87/88%**; random **4/5/3%**.
-- Strict seeds 0/1/42: official LeWM **66/74/71%**; random **4/4/7%**.
+- Moderate seeds 0/1/42: official LeWM **88/87/86%**; random **4/5/3%**.
+- Strict seeds 0/1/42: official LeWM **65/75/71%**; random **4/4/7%**.
 
 ## Reproduce
 
 ```bash
 clear-lewm evaluate \
-  --manifest manifests/v0.5/pusht/strict-seed42-n100.json \
+  --manifest manifests/v0.9/pusht/strict-seed42-n100.json \
   --policy official/pusht/weights.pt --policy-label official-lewm \
   --cache-dir "$STABLEWM_HOME" \
-  --dataset-path /path/to/pusht_expert_train.h5 \
-  --num-samples 300 --n-steps 30 --topk 30 \
+  --dataset-path "$STABLEWM_HOME/datasets/pusht_expert_train.hdf5" \
+  --solver-spec results/v1.0.0/solvers/cem.json --actor-warmstart off \
   --solver-batch-size 1 --strict-checkpoint \
-  --random-results results/v0.5/pusht-strict-random-seed42-n100.json \
-  --output results/pusht-v05-strict.json
+  --random-results results/v1.0.0/runs/random-pusht-strict-42.json \
+  --output results/pusht-v1-strict.json
 ```

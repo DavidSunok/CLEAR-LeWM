@@ -1,0 +1,4 @@
+# Preserve the archive bytes verified by results/v1.0.0/SHA256SUMS.
+results/v1.0.0/**/*.json -text
+results/v1.0.0/*.json -text
+results/v1.0.0/SHA256SUMS text eol=lf

@@ -3,7 +3,12 @@ from __future__ import annotations
 import h5py
 import numpy as np
 
-from clear_lewm.datasets import sample_rows, split_episode_ids, valid_pairs
+from clear_lewm.datasets import (
+    hdf5_dataset_path,
+    sample_rows,
+    split_episode_ids,
+    valid_pairs,
+)
 
 
 def test_valid_pairs_do_not_cross_episode(cube_dataset):
@@ -32,3 +37,15 @@ def test_episode_balanced_sampling_uses_distinct_episodes():
     )
     assert len(sampled) == 8
     assert len(np.unique(episode_ids[sampled])) == 8
+
+
+def test_canonical_hdf5_name_has_priority_over_legacy_cache(tmp_path):
+    root = tmp_path / "datasets"
+    root.mkdir()
+    old = root / "tworoom.h5"
+    old.touch()
+    assert hdf5_dataset_path(tmp_path, "tworoom") == old
+    canonical = root / "tworoom.hdf5"
+    canonical.touch()
+    assert hdf5_dataset_path(tmp_path, "tworoom") == canonical
+    assert hdf5_dataset_path(tmp_path, canonical) == canonical

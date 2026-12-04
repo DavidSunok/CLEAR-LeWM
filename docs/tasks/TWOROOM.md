@@ -3,8 +3,7 @@
 > **Moderate repairs the rewritten environment while preserving endpoint
 > success. Strict additionally requires a precise, legal cross-room route.**
 
-[Back to the task contracts](../../README.md#two-auditable-modes) | [Normative
-v0.5 specification](../../EVALUATION_SPEC.md)
+[Back to the task contracts](../../README.md#two-auditable-modes) | [v1.0.0 evaluation](../V1_EVALUATION.md) | [Task specification](../../EVALUATION_SPEC_V08.md)
 
 ## What Moderate repairs
 
@@ -20,7 +19,7 @@ still executes only the tested policy's actions.
 
 ## Gates
 
-| Gate | v0.5 Moderate | v0.5 Strict |
+| Gate | v1.0.0 Moderate | v1.0.0 Strict |
 |---|---|---|
 | Pair | cross-room, clear endpoints, 25/25 clean source transitions | same |
 | Runtime physics | continuous swept disk with full-radius doorway clearance | same |
@@ -42,20 +41,20 @@ episodes because its tighter endpoint rule marks fewer starts as pre-solved.
 
 ## Official reference
 
-- Moderate seeds 0/1/42: official LeWM **87/84/81%**; random **8/6/6%**.
-- Strict seeds 0/1/42: official LeWM **61/57/57%**; random **5/0/0%**.
+- Moderate seeds 0/1/42: official LeWM **89/81/79%**; random **8/6/6%**.
+- Strict seeds 0/1/42: official LeWM **50/55/49%**; random **5/0/0%**.
 - All checked-in Strict rollouts report zero invalid routes.
 
 ## Reproduce
 
 ```bash
 clear-lewm evaluate \
-  --manifest manifests/v0.5/tworoom/strict-seed42-n100.json \
+  --manifest manifests/v0.9/tworoom/strict-seed42-n100.json \
   --policy official/tworoom/weights.pt --policy-label official-lewm \
   --cache-dir "$STABLEWM_HOME" \
-  --dataset-path /path/to/tworoom.h5 \
-  --num-samples 300 --n-steps 30 --topk 30 \
+  --dataset-path "$STABLEWM_HOME/datasets/tworoom.hdf5" \
+  --solver-spec results/v1.0.0/solvers/cem.json --actor-warmstart off \
   --solver-batch-size 1 --strict-checkpoint \
-  --random-results results/v0.5/tworoom-strict-random-seed42-n100.json \
-  --output results/tworoom-v05-strict.json
+  --random-results results/v1.0.0/runs/random-tworoom-strict-42.json \
+  --output results/tworoom-v1-strict.json
 ```

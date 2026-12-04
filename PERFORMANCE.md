@@ -1,6 +1,6 @@
 # Performance and reproducibility
 
-Audit date: 2026-07-23.
+HDF5 loader measurements: 2026-07-23 and 2026-12-03.
 
 Performance changes are divided into two classes. Reference-preserving changes
 may be used for published CLEAR results. Throughput modes are useful for model
@@ -63,9 +63,10 @@ records are under [`benchmarks/`](benchmarks/).
 
 ### Four-task steady-state loader benchmark
 
-The formal 2026-07-23 run used one H200-2 node and local storage. Conversion
-writes were already complete; tasks ran serially, and Source/FAST order
-alternated within each task. Each backend ran in a fresh subprocess with
+Cube, Reacher and TwoRoom were measured on H200-2 with local storage on
+2026-07-23. The 2026-12-03 PushT run used the same node and its canonical HDF5
+file, with OMP, MKL and OpenBLAS configured for one thread. Timing began after
+conversion and alternated the source and FAST readers. Each backend ran in a fresh subprocess with
 `num_steps=4`, `frameskip=5`, batch size 32, zero workers, three in-process
 warm-up batches, 30 measured batches, and no image transform or model compute.
 Cube, Reacher, and TwoRoom discard one complete fixed-index pair to prime the
@@ -75,34 +76,18 @@ median paired FAST/Source ratio.
 
 | Task | Source reader | Source samples/s | FAST samples/s | Paired speedup | Source / FAST CV |
 |---|---|---:|---:|---:|---:|
-| PushT | Lance | 672.3 | 3812.0 | **5.79x** | 0.074 / 0.078 |
+| PushT | HDF5 | 290.7 | 4999.5 | **16.85x** | 0.047 / 0.045 |
 | Cube | HDF5 | 119.5 | 4426.5 | **37.72x** | 0.029 / 0.069 |
 | Reacher | HDF5 | 143.0 | 4362.1 | **30.77x** | 0.007 / 0.068 |
 | TwoRoom | HDF5 | 279.2 | 4291.4 | **15.15x** | 0.025 / 0.020 |
 
-Across the four paired task speedups, the **geometric mean is 17.87x** and the
-arithmetic mean is 22.36x. CLEAR-LeWM uses the geometric mean as its headline
+Across the four paired task speedups, the **geometric mean is 23.33x** and the arithmetic mean is 25.12x. CLEAR-LeWM uses the geometric mean as its headline
 aggregate because ratios combine multiplicatively across heterogeneous
-benchmarks. The larger HDF5 ratios measure removal of random row access and
-repeated image decoding. They are loader-only results, not claims of 15-38x
+benchmarks. The HDF5 ratios measure removal of random row access and
+repeated image decoding. They are loader-only results, not claims of the same
 end-to-end training speedup. Snapshot conversion time is also excluded;
 conversion is a one-time preprocessing cost whose throughput is sensitive to
 concurrent writes and storage bandwidth.
-
-### Historical PushT observations
-
-An earlier loader-only benchmark on H20-3 used the same clip geometry and batch
-size but three alternating rounds without the formal fixed-index priming pass.
-Median throughput was 503.7 samples/s for Lance and 4660.6 samples/s for FAST,
-or 9.25x. The individual Lance rates were 503.7, 584.3, and 471.4 samples/s;
-FAST produced 3990.4, 4660.6, and 5429.4 samples/s. This remains a transparent
-node-specific historical result, not the four-task headline.
-
-A historical H200 training observation at batch 128 and 16 loader workers was
-11.0 steps/s for FAST and 6.1 steps/s for Lance, or about 1.8x. Treat this as an
-operational observation: storage, page cache, compression, workers, transforms,
-and GPU compute can move the ratio substantially. The smaller end-to-end gain
-is expected because model compute is unchanged.
 
 FAST should live on local NVMe. The PushT snapshot is approximately 328 GiB;
 placing it on network storage can erase its latency advantage. Evaluation stays

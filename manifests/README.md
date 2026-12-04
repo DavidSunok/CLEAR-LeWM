@@ -1,6 +1,10 @@
-# Reference manifests
+# Evaluation manifests
 
-The current canonical suite is CLEAR-LeWM v0.5:
+The v1.0.0 reference evaluation uses the 24 frozen [v0.9 manifests](v0.9/README.md). Each file fixes the start–goal pairs, dataset fingerprint and scoring contract for one task, mode and evaluation seed. [v1.0.0 results](../results/v1.0.0/README.md)
+
+## Historical manifests
+
+The v0.5 suite uses the following paths.
 
 ```text
 manifests/v0.5/{pusht,cube,reacher,tworoom}/\

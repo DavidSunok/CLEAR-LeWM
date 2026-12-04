@@ -1,18 +1,5 @@
-# Reference results
+# Reference evaluations
 
-[`v0.5/`](v0.5/) is the current reference set. It contains only paired random
-baselines and the four pinned official high-epoch LeWM checkpoints evaluated
-under v0.5 Moderate and Strict.
-
-| Mode | Coverage | Purpose |
-|---|---|---|
-| Moderate | official and random seeds 0/1/42 | minimally repaired LeWM-compatible comparison |
-| Strict | official and random seeds 0/1/42 | task-semantic precision comparison |
-
-Every model result records raw SR, confidence intervals, excess over its paired
-random trace, all episode outcomes, manifest and checkpoint hashes, solver
-budget, environment fingerprints, and strict 303/303 tensor loading.
-
-[`reference/`](reference/) retains earlier compatibility artifacts. Previous
-releases remain reproducible from their Git tags; their values are not renamed
-or mixed into v0.5.
+- [v1.0.0](v1.0.0/README.md) contains the complete 372-run RTX 4090 reference matrix.
+- [v0.8](v0.8/README.md) contains the historical 84-run RTX 4090 benchmark and the separately reported [INTACT evaluations](v0.8/intact-inference.md).
+- [v0.5](v0.5/README.md) and [earlier compatibility runs](reference/) preserve the original evaluation records.

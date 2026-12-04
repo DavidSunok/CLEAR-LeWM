@@ -78,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--output", required=True)
     evaluate.add_argument("--cache-dir")
     evaluate.add_argument("--dataset-name")
-    evaluate.add_argument("--dataset-path")
+    evaluate.add_argument("--dataset-path", help="Path to the evaluation .hdf5 file")
     evaluate.add_argument("--upstream-dir")
     evaluate.add_argument(
         "--runtime-dir",

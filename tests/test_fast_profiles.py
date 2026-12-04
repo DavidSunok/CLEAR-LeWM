@@ -11,6 +11,8 @@ def test_fast_profiles_cover_all_four_training_schemas():
     assert set(FAST_TASK_PROFILES) == {"pusht", "cube", "reacher", "tworoom"}
     for task, profile in FAST_TASK_PROFILES.items():
         assert profile.task == task
+        assert profile.source.endswith(".hdf5")
+        assert not profile.matches_source("pusht_expert_train.lance")
         assert "pixels" in profile.keys_to_load
         assert "action" in profile.keys_to_load
 

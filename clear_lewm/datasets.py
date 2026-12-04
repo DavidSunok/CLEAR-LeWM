@@ -105,6 +105,18 @@ def sample_rows(
     return np.sort(np.asarray(selected, dtype=np.int64))
 
 
+def hdf5_dataset_path(cache_dir: str | Path, name: str | Path) -> Path:
+    """Resolve a local HDF5 source beneath the stable-worldmodel cache."""
+    path = Path(cache_dir) / "datasets" / name
+    if path.suffix.lower() in {".hdf5", ".h5"}:
+        return path
+    if path.suffix:
+        raise ValueError(f"Expected an HDF5 dataset file, got {name!r}")
+    canonical = path.with_suffix(".hdf5")
+    legacy = path.with_suffix(".h5")
+    return legacy if not canonical.exists() and legacy.is_file() else canonical
+
+
 def metadata_fingerprint(path: str | Path) -> str:
     path = Path(path)
     with h5py.File(path, "r") as dataset:

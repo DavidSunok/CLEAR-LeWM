@@ -13,7 +13,7 @@ import numpy as np
 
 from . import evaluation_runtime
 from . import validator_20261021 as provenance
-from .datasets import file_sha256, metadata_fingerprint
+from .datasets import file_sha256, hdf5_dataset_path, metadata_fingerprint
 from .environment import collect_environment, require_official_stable_worldmodel
 from .manifests import load_manifest
 from .metrics import load_success_trace, summarize_success
@@ -692,11 +692,12 @@ def evaluate_manifest(
         "keys_to_cache": cfg.dataset.keys_to_cache,
         "cache_dir": data_root,
     }
-    if dataset_path is not None:
-        dataset_kwargs["path"] = Path(dataset_path).resolve()
-        dataset = swm.data.HDF5Dataset(**dataset_kwargs)
-    else:
-        dataset = swm.data.HDF5Dataset(resolved_dataset_name, **dataset_kwargs)
+    source_path = (
+        Path(dataset_path)
+        if dataset_path is not None
+        else hdf5_dataset_path(data_root, resolved_dataset_name)
+    )
+    dataset = swm.data.HDF5Dataset(path=source_path, **dataset_kwargs)
 
     expected_fingerprint = manifest["dataset"]["fingerprint"]
     dataset_file = Path(dataset.h5_path)
@@ -918,7 +919,7 @@ def evaluate_manifest(
         "checkpoint": checkpoint,
         "policy_seed": seed,
         "dataset_name": resolved_dataset_name,
-        "dataset_file": (Path(dataset_path).name if dataset_path is not None else None),
+        "dataset_file": source_path.name,
         "dataset_fingerprint": expected_fingerprint,
         "normalization": normalization_record,
         "manifest": _portable_manifest_path(manifest_path),

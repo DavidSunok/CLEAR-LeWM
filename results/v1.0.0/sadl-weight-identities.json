@@ -1,0 +1,218 @@
+[
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3072/cube/weights_epoch_1.pt",
+    "sha256": "f380f5493d0ec06f75c6c74f95e02c21ee93ca6d2ff2cc8df28d015ee0b3f2d8",
+    "training": "four_task",
+    "training_seed": 3072,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3072/pusht/weights_epoch_1.pt",
+    "sha256": "f380f5493d0ec06f75c6c74f95e02c21ee93ca6d2ff2cc8df28d015ee0b3f2d8",
+    "training": "four_task",
+    "training_seed": 3072,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3072/reacher/weights_epoch_1.pt",
+    "sha256": "f380f5493d0ec06f75c6c74f95e02c21ee93ca6d2ff2cc8df28d015ee0b3f2d8",
+    "training": "four_task",
+    "training_seed": 3072,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3072/tworoom/weights_epoch_1.pt",
+    "sha256": "f380f5493d0ec06f75c6c74f95e02c21ee93ca6d2ff2cc8df28d015ee0b3f2d8",
+    "training": "four_task",
+    "training_seed": 3072,
+    "task": "tworoom"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3073/cube/weights_epoch_1.pt",
+    "sha256": "348868b4f3da9f88cb31661920be3ec082a9890c1964cf4cc643561f26423673",
+    "training": "four_task",
+    "training_seed": 3073,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3073/pusht/weights_epoch_1.pt",
+    "sha256": "348868b4f3da9f88cb31661920be3ec082a9890c1964cf4cc643561f26423673",
+    "training": "four_task",
+    "training_seed": 3073,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3073/reacher/weights_epoch_1.pt",
+    "sha256": "348868b4f3da9f88cb31661920be3ec082a9890c1964cf4cc643561f26423673",
+    "training": "four_task",
+    "training_seed": 3073,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3073/tworoom/weights_epoch_1.pt",
+    "sha256": "348868b4f3da9f88cb31661920be3ec082a9890c1964cf4cc643561f26423673",
+    "training": "four_task",
+    "training_seed": 3073,
+    "task": "tworoom"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3074/cube/weights_epoch_1.pt",
+    "sha256": "1c05414909c86a8cdf1a2b82579ba1d79ebb7173ce6ebaf6a36f38bc6ab6fca5",
+    "training": "four_task",
+    "training_seed": 3074,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3074/pusht/weights_epoch_1.pt",
+    "sha256": "1c05414909c86a8cdf1a2b82579ba1d79ebb7173ce6ebaf6a36f38bc6ab6fca5",
+    "training": "four_task",
+    "training_seed": 3074,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3074/reacher/weights_epoch_1.pt",
+    "sha256": "1c05414909c86a8cdf1a2b82579ba1d79ebb7173ce6ebaf6a36f38bc6ab6fca5",
+    "training": "four_task",
+    "training_seed": 3074,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/four_task/seed3074/tworoom/weights_epoch_1.pt",
+    "sha256": "1c05414909c86a8cdf1a2b82579ba1d79ebb7173ce6ebaf6a36f38bc6ab6fca5",
+    "training": "four_task",
+    "training_seed": 3074,
+    "task": "tworoom"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3072/cube/weights_epoch_1.pt",
+    "sha256": "e9638c0dc89ead01ccea7fcbfd6280eb3719fa2b2accaea56013bf4b055c9780",
+    "training": "single_task",
+    "training_seed": 3072,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3072/pusht/weights_epoch_1.pt",
+    "sha256": "c6e833a6744c8457dcdff79cde16e199e5f629d1c07c393e0b031e1c5fd8625b",
+    "training": "single_task",
+    "training_seed": 3072,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3072/reacher/weights_epoch_1.pt",
+    "sha256": "a4371262ccbcb3e8e7031924cda092d9a4a4f77260e4c8a95524447c40a05493",
+    "training": "single_task",
+    "training_seed": 3072,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3072/tworoom/weights_epoch_1.pt",
+    "sha256": "83a7525c898e7560eb50eb7a20acb2503d8c510249f7053882b8a8136e5d0b48",
+    "training": "single_task",
+    "training_seed": 3072,
+    "task": "tworoom"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3073/cube/weights_epoch_1.pt",
+    "sha256": "96eababa27a27da51b853f2dc6701c8d955036b2d6283425b00a5067d06127fa",
+    "training": "single_task",
+    "training_seed": 3073,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3073/pusht/weights_epoch_1.pt",
+    "sha256": "9394e298ac69a323f8829d2ef759564f9e8acafd7d12ccac94036b60472b4d0b",
+    "training": "single_task",
+    "training_seed": 3073,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3073/reacher/weights_epoch_1.pt",
+    "sha256": "ec92b2e00ad97b9fbd9816c78a096727e835f7b88dcff6439afd60e9f06ff1d2",
+    "training": "single_task",
+    "training_seed": 3073,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3073/tworoom/weights_epoch_1.pt",
+    "sha256": "33d7615f19d3402d50b2c24ae49557f9e95fed0ca3660c0bb19999d321d4eca9",
+    "training": "single_task",
+    "training_seed": 3073,
+    "task": "tworoom"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3074/cube/weights_epoch_1.pt",
+    "sha256": "011b63d0dbb0a5de4b816d5fdddd735854bc9c1dd97dcb58ce834dd0e2b786f8",
+    "training": "single_task",
+    "training_seed": 3074,
+    "task": "cube"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3074/pusht/weights_epoch_1.pt",
+    "sha256": "83ec505237da43429ae4010f846a2084de73a16ea08fa063f0404147afa5e5b0",
+    "training": "single_task",
+    "training_seed": 3074,
+    "task": "pusht"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3074/reacher/weights_epoch_1.pt",
+    "sha256": "b21e805242f08d842006ce829d5b5a81a8ac3369dedf1477efe72d7318001c4d",
+    "training": "single_task",
+    "training_seed": 3074,
+    "task": "reacher"
+  },
+  {
+    "repository": "DavidSunok/SADL",
+    "revision": "d44b6a05eeebe8e6c3440f038cb549b058c8c156",
+    "path": "checkpoints/intact/single_task/seed3074/tworoom/weights_epoch_1.pt",
+    "sha256": "6e0522c49dc765b1cd23966b49be279cbe52f6f8d6bdd69123352478b8c1aa88",
+    "training": "single_task",
+    "training_seed": 3074,
+    "task": "tworoom"
+  }
+]

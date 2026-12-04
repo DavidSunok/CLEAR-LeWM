@@ -1,0 +1,74 @@
+{
+  "columns": [
+    "action",
+    "pixels",
+    "proprio",
+    "state"
+  ],
+  "config": {
+    "batch_size": 32,
+    "cache_state": "fixed-index OS page cache primed before measurement",
+    "frameskip": 5,
+    "measured_batches": 30,
+    "num_steps": 4,
+    "num_workers": 0,
+    "prefetch_factor": 3,
+    "priming_rounds": 2,
+    "rounds": 10,
+    "seed": 20260723,
+    "warmup_batches": 3
+  },
+  "fast_dir": "snapshot/pusht",
+  "fast_speedup": 17.197591705528936,
+  "host": "zp-nc68",
+  "median_samples_per_second": {
+    "fast": 4999.451983162731,
+    "source": 290.7065168639533
+  },
+  "paired_speedup_median": 16.846040019256915,
+  "paired_speedups": [
+    15.263643645814065,
+    18.11225588459571,
+    16.72449666924033,
+    16.798137458269363,
+    15.66433087858571,
+    18.850768831953452,
+    16.293693805723375,
+    18.76517635069183,
+    16.893942580244467,
+    19.457623662627245
+  ],
+  "rate_cv": {
+    "fast": 0.04538205388202582,
+    "source": 0.046588496566441144
+  },
+  "samples_per_second": {
+    "fast": [
+      4681.054678531798,
+      5350.386234673947,
+      5043.285020671131,
+      4804.462284313342,
+      4806.874213745925,
+      5117.102102450232,
+      4955.618945654331,
+      5198.0264002449085,
+      4748.088467188765,
+      5308.070455737958
+    ],
+    "source": [
+      306.68002916954504,
+      295.4014270096745,
+      301.5507802962306,
+      286.0116067182322,
+      306.86751007777,
+      271.4532307974816,
+      304.1433701125281,
+      277.0038662628006,
+      281.05271724677885,
+      272.80157884507264
+    ]
+  },
+  "scope": "steady-state loader-only after untimed fixed-index priming; no model forward/backward or image transform",
+  "source": "pusht_expert_train.hdf5",
+  "task": "pusht"
+}

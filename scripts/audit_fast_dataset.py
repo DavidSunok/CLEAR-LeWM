@@ -9,6 +9,7 @@ import json
 import numpy as np
 import torch
 
+from clear_lewm.datasets import hdf5_dataset_path
 from clear_lewm.fast_dataset import FastMemmapDataset
 from clear_lewm.fast_profiles import (
     FAST_TASK_PROFILES,
@@ -37,8 +38,10 @@ def main() -> int:
     source = (
         load_profile_dataset(args.task, args.cache_dir, transform=None, **kwargs)
         if args.task
-        else swm.data.load_dataset(
-            args.source, transform=None, cache_dir=args.cache_dir, **kwargs
+        else swm.data.HDF5Dataset(
+            path=hdf5_dataset_path(args.cache_dir, args.source),
+            transform=None,
+            **kwargs,
         )
     )
     fast = FastMemmapDataset(args.fast_dir, transform=None, **kwargs)
@@ -49,7 +52,7 @@ def main() -> int:
                 f"FAST task mismatch: expected {args.task!r}, "
                 f"got {fast.meta.get('task')!r}"
             )
-        if fast.meta.get("source") != profile.source:
+        if not profile.matches_source(fast.meta.get("source")):
             raise ValueError(
                 f"FAST source mismatch: expected {profile.source!r}, "
                 f"got {fast.meta.get('source')!r}"

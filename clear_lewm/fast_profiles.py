@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from .datasets import hdf5_dataset_path
+
 
 @dataclass(frozen=True)
 class FastTaskProfile:
@@ -14,6 +16,12 @@ class FastTaskProfile:
     keys_to_cache: tuple[str, ...] = ()
     keys_to_merge: tuple[tuple[str, str], ...] = ()
 
+    def matches_source(self, recorded_name: str | None) -> bool:
+        return recorded_name in (
+            self.source,
+            Path(self.source).with_suffix(".h5").as_posix(),
+        )
+
     @property
     def merge_mapping(self) -> dict[str, str]:
         return dict(self.keys_to_merge)
@@ -22,26 +30,26 @@ class FastTaskProfile:
 FAST_TASK_PROFILES = {
     "pusht": FastTaskProfile(
         task="pusht",
-        source="pusht_expert_train.lance",
+        source="pusht_expert_train.hdf5",
         keys_to_load=("pixels", "action", "proprio", "state"),
         keys_to_cache=("action", "proprio", "state"),
     ),
     "cube": FastTaskProfile(
         task="cube",
-        source="ogbench/cube_single_expert.h5",
+        source="ogbench/cube_single_expert.hdf5",
         keys_to_load=("pixels", "action", "observation"),
         keys_to_cache=("action", "observation"),
         keys_to_merge=(("proprio", "proprio"),),
     ),
     "reacher": FastTaskProfile(
         task="reacher",
-        source="dmc/reacher_random.h5",
+        source="dmc/reacher_random.hdf5",
         keys_to_load=("pixels", "action", "observation"),
         keys_to_cache=("action", "observation"),
     ),
     "tworoom": FastTaskProfile(
         task="tworoom",
-        source="tworoom.h5",
+        source="tworoom.hdf5",
         keys_to_load=("pixels", "action", "proprio"),
         keys_to_cache=("action", "proprio"),
     ),
@@ -67,9 +75,8 @@ def load_profile_dataset(
     import stable_worldmodel as swm
 
     profile = get_fast_profile(task)
-    return swm.data.load_dataset(
-        profile.source,
-        cache_dir=cache_dir,
+    return swm.data.HDF5Dataset(
+        path=hdf5_dataset_path(cache_dir, profile.source),
         num_steps=num_steps,
         frameskip=frameskip,
         transform=transform,

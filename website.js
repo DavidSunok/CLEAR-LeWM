@@ -110,22 +110,24 @@ function comparisonModels(registry) {
   ];
 }
 
-function v08ComparisonRegistry(summary) {
+function v1ComparisonRegistry(summary) {
   const modelSpecs = [
-    ["official-lewm", "Official LeWM"],
+    ["official", "Official LeWM"],
     ["dinov2-no-proprio-lewm", "DINOv2 No-Proprio LeWM"],
     ["gcbc-joint-lewm", "GCBC Joint LeWM"],
   ];
+  const controls = new Map(summary.filter((row) => row.model === "random")
+    .map((row) => [row.task + "/" + row.mode, row.success_mean_percent]));
   const model = (key, label) => ({
     method: label,
-    results: summary.rows
+    results: summary
       .filter((row) => row.model === key)
       .map((row) => ({
         task: row.task,
-        protocol: row.protocol,
-        success_rate_percent: row.success_rate_mean_percent,
-        random_success_rate_percent: row.random_rate_mean_percent,
-        excess_over_random_pp: row.mean_excess_over_random_pp,
+        protocol: row.mode,
+        success_rate_percent: row.success_mean_percent,
+        random_success_rate_percent: controls.get(row.task + "/" + row.mode),
+        excess_over_random_pp: row.success_mean_percent - controls.get(row.task + "/" + row.mode),
       })),
   });
   const models = modelSpecs.map(([key, label]) => model(key, label));
@@ -308,15 +310,19 @@ function communityCard(submission) {
 async function loadCommunityResults() {
   if (!communityResults) return;
   try {
-    const response = await fetch("submissions/leaderboard.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const registry = await response.json();
-    const summaryResponse = await fetch("results/v0.8/summary.json");
-    if (summaryResponse.ok) {
-      renderModelComparison(v08ComparisonRegistry(await summaryResponse.json()));
-    } else {
-      renderModelComparison(registry);
-    }
+    const readData = async (path, id) => {
+      if (location.protocol === "file:") {
+        return JSON.parse(document.getElementById(id).textContent);
+      }
+      const response = await fetch(path);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    };
+    const [registry, summary] = await Promise.all([
+      readData("submissions/leaderboard.json", "local-registry"),
+      readData("results/v1.0.0/summary.json", "local-summary"),
+    ]);
+    renderModelComparison(v1ComparisonRegistry(summary));
     communityResults.replaceChildren(
       ...registry.submissions.map(communityCard),
     );

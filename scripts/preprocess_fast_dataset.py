@@ -10,8 +10,13 @@ from pathlib import Path
 
 import numpy as np
 
+from clear_lewm.datasets import hdf5_dataset_path
 from clear_lewm.fast_conversion import load_contiguous_batch, row_array
-from clear_lewm.fast_profiles import FAST_TASK_PROFILES, get_fast_profile
+from clear_lewm.fast_profiles import (
+    FAST_TASK_PROFILES,
+    get_fast_profile,
+    load_profile_dataset,
+)
 
 
 def _write_meta(path: Path, payload: dict) -> None:
@@ -55,16 +60,12 @@ def main() -> int:
 
     if args.task:
         profile = get_fast_profile(args.task)
-        dataset = swm.data.load_dataset(
-            profile.source,
-            cache_dir=args.cache_dir,
-            keys_to_load=list(profile.keys_to_load),
-            keys_to_cache=list(profile.keys_to_cache),
-            keys_to_merge=profile.merge_mapping or None,
-        )
+        dataset = load_profile_dataset(args.task, args.cache_dir)
         source_name = profile.source
     else:
-        dataset = swm.data.load_dataset(args.source, cache_dir=args.cache_dir)
+        dataset = swm.data.HDF5Dataset(
+            path=hdf5_dataset_path(args.cache_dir, args.source)
+        )
         source_name = args.source
     rows = int(np.asarray(dataset.lengths).sum())
     if args.resume < 0 or args.resume > rows:

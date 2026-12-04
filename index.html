@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#101a19">
     <meta
       name="description"
-      content="CLEAR-LeWM v0.8 provides official-task-aligned, physics-corrected evaluation for four LeWM control tasks plus an audited FAST training input path."
+      content="CLEAR-LeWM v1.0.0 provides official-task-aligned, physics-corrected evaluation for four LeWM control tasks plus an audited FAST training input path."
     >
     <meta property="og:title" content="CLEAR-LeWM">
     <meta property="og:description" content="Task completion, not proxy success.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/showcase/clear_lewm_v08_overview_poster.png">
+    <meta property="og:image" content="assets/v1.0.0/overview-poster.png">
     <title>CLEAR-LeWM | Task-semantic evaluation for LeWM</title>
-    <link rel="stylesheet" href="website.css?v=20260828-1">
-    <script src="website.js?v=20260828-1" defer></script>
+    <link rel="stylesheet" href="website.css?v=1.0.0">
+    <script src="website.js?v=1.0.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-content page-shell">
           <p class="hero-kicker">A task-semantic evaluation suite for LeWM</p>
-          <h1 id="hero-title">CLEAR-LeWM</h1>
+          <h1 id="hero-title">CLEAR-LeWM <span class="hero-version">v1.0.0</span></h1>
           <div class="hero-authors" aria-label="Project authors">
             <p class="hero-author-names">
               <span><a href="mailto:luoliibaqi4747@gmail.com">Junhan Sun</a><sup>1</sup></span>
@@ -76,9 +76,9 @@
           </div>
           <dl class="hero-facts" aria-label="Project facts">
             <div><dt>4</dt><dd>task contracts</dd></div>
-            <div><dt>2</dt><dd>auditable v0.8 modes</dd></div>
-            <div><dt>84</dt><dd>audited v0.8 runs</dd></div>
-            <div class="hero-fast-fact"><dt>17.9×</dt><dd><a href="#performance">4-task avg.</a></dd></div>
+            <div><dt>2</dt><dd>auditable v1.0.0 modes</dd></div>
+            <div><dt>372</dt><dd>audited v1.0.0 runs</dd></div>
+            <div class="hero-fast-fact"><dt>23.3×</dt><dd><a href="#performance">4-task avg.</a></dd></div>
           </dl>
         </div>
       </section>
@@ -102,9 +102,9 @@
             muted
             playsinline
             preload="metadata"
-            poster="assets/site/overview_poster_v08.webp"
+            poster="assets/v1.0.0/overview-poster.webp"
           >
-            <source src="assets/showcase/clear_lewm_v08_overview_1080p.mp4?v=20260828-2" type="video/mp4">
+            <source src="assets/v1.0.0/overview-1080p.mp4?v=1.0.0" type="video/mp4">
             Your browser does not support embedded video.
           </video>
         </div>
@@ -123,7 +123,7 @@
               rewrite that can admit physically invalid transitions.
             </p>
             <p>
-              v0.8 Moderate keeps official task predicates while fixing termination, joint and
+              v1.0.0 Moderate keeps official task predicates while fixing termination, joint and
               collision topology, pre-solved pairs, and contaminated TwoRoom windows. Strict
               inherits those repairs and asks whether the task-relevant object or endpoint is precise.
             </p>
@@ -135,7 +135,7 @@
         <div class="page-shell fast-grid">
           <div>
             <p class="section-label">Audited training I/O</p>
-            <h2 id="performance-title"><span>17.87×</span> geometric-mean loader speedup.</h2>
+            <h2 id="performance-title"><span>23.33×</span> geometric-mean loader speedup.</h2>
           </div>
           <p>
             The generic FAST path decodes once into verified row-major memory maps while preserving
@@ -144,7 +144,7 @@
           </p>
           <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/PERFORMANCE.md">Read the performance audit</a>
           <div class="fast-task-rates" aria-label="FAST loader throughput by task">
-            <div><span>PushT · Lance</span><strong>5.79×</strong><small>672 → 3812 samples/s</small></div>
+            <div><span>PushT · HDF5</span><strong>16.85×</strong><small>291 → 4999 samples/s</small></div>
             <div><span>Cube · HDF5</span><strong>37.72×</strong><small>120 → 4427 samples/s</small></div>
             <div><span>Reacher · HDF5</span><strong>30.77×</strong><small>143 → 4362 samples/s</small></div>
             <div><span>TwoRoom · HDF5</span><strong>15.15×</strong><small>279 → 4291 samples/s</small></div>
@@ -165,10 +165,10 @@
             </p>
           </div>
 
-          <div class="bar-chart" role="img" aria-label="Historical versus v0.8 Moderate random-policy success rates for all four tasks">
+          <div class="bar-chart" role="img" aria-label="Historical versus v1.0.0 Moderate random-policy success rates for all four tasks">
             <div class="chart-legend" aria-hidden="true">
               <span><i class="legend-swatch historical"></i>Historical</span>
-              <span><i class="legend-swatch strict"></i>v0.8 Moderate</span>
+              <span><i class="legend-swatch strict"></i>v1.0.0 Moderate</span>
             </div>
 
             <div class="chart-row">
@@ -208,7 +208,7 @@
         <div class="page-shell">
           <div class="protocol-heading">
             <div>
-              <p class="section-label light">v0.8 Moderate + Strict</p>
+              <p class="section-label light">v1.0.0 Moderate + Strict</p>
               <h2 id="protocol-title">Choose the claim your experiment makes.</h2>
             </div>
             <div class="mode-switch" role="tablist" aria-label="Evaluation protocol">
@@ -272,10 +272,10 @@
 
           <div class="task-grid">
             <article class="task-card pusht-card">
-              <img src="assets/task_gifs/pusht_v08.gif" loading="lazy" alt="PushT trace showing the block pose metric over time">
+              <img src="assets/v1.0.0/pusht.gif" loading="lazy" alt="PushT trace showing the block pose metric over time">
               <div class="task-body">
                 <p class="task-index">01 / PushT</p>
-                <div class="task-fast"><strong>5.79×</strong><span>FAST loader vs Lance</span></div>
+                <div class="task-fast"><strong>16.85×</strong><span>FAST loader vs HDF5</span></div>
                 <h3>Separate image matching from object completion.</h3>
                 <p>Moderate keeps the full goal state. Strict scores only the T at 10 px / 10 deg for three steps.</p>
                 <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/docs/tasks/PUSHT.md">Read the task contract</a>
@@ -283,7 +283,7 @@
             </article>
 
             <article class="task-card cube-card">
-              <img src="assets/task_gifs/cube_v08.gif" loading="lazy" alt="Cube trace showing symmetry-aware position and orientation metrics">
+              <img src="assets/v1.0.0/cube.gif" loading="lazy" alt="Cube trace showing symmetry-aware position and orientation metrics">
               <div class="task-body">
                 <p class="task-index">02 / Cube</p>
                 <div class="task-fast"><strong>37.72×</strong><span>FAST loader vs HDF5</span></div>
@@ -294,7 +294,7 @@
             </article>
 
             <article class="task-card reacher-card">
-              <img src="assets/task_gifs/reacher_v08.gif" loading="lazy" alt="Reacher trace comparing corrected joint topology and fingertip completion">
+              <img src="assets/v1.0.0/reacher.gif" loading="lazy" alt="Reacher trace comparing corrected joint topology and fingertip completion">
               <div class="task-body">
                 <p class="task-index">03 / Reacher</p>
                 <div class="task-fast"><strong>30.77×</strong><span>FAST loader vs HDF5</span></div>
@@ -305,7 +305,7 @@
             </article>
 
             <article class="task-card tworoom-card">
-              <img src="assets/task_gifs/tworoom_v08.gif" loading="lazy" alt="TwoRoom trace showing a collision-free cross-room route">
+              <img src="assets/v1.0.0/tworoom.gif" loading="lazy" alt="TwoRoom trace showing a collision-free cross-room route">
               <div class="task-body">
                 <p class="task-index">04 / TwoRoom</p>
                 <div class="task-fast"><strong>15.15×</strong><span>FAST loader vs HDF5</span></div>
@@ -323,10 +323,10 @@
           <div class="split-heading">
             <div>
               <p class="section-label">Matched evaluation</p>
-              <h2 id="results-title">Three LeWM variants. One v0.8 contract.</h2>
+              <h2 id="results-title">Three LeWM variants. One v1.0.0 contract.</h2>
             </div>
             <p>
-              The model comparison uses seeds 0, 1, and 42, 100 episodes each,
+              All four evaluation tasks read HDF5 (.hdf5) files. The model comparison uses seeds 0, 1, and 42, 100 episodes each,
               pure CEM 300 x 30, and solver batch size 1.
             </p>
           </div>
@@ -343,7 +343,7 @@
               <p class="community-loading">Loading matched model comparison...</p>
             </div>
             <p class="comparison-note">
-              Only tasks submitted by all three models are shown. Reacher remains unreported for both community models.
+              Only tasks submitted by all three models are shown. Reacher remains unreported for both community models. See the SADL+INTACT <a href="assets/v1.0.0/comparison-single.png">single-task</a> and <a href="assets/v1.0.0/comparison-joint.png">joint</a> results for Direct and Guarded A.
             </p>
           </div>
 
@@ -367,13 +367,13 @@
               <tbody>
                 <tr>
                   <th scope="row">PushT</th>
-                  <td data-label="Moderate"><strong>86.67%</strong><span>random 4.00%</span><small>+82.67 pp</small></td>
-                  <td data-label="Strict"><strong>70.67%</strong><span>random 5.00%</span><small>+65.67 pp</small></td>
+                  <td data-label="Moderate"><strong>87.00%</strong><span>random 4.00%</span><small>+83.00 pp</small></td>
+                  <td data-label="Strict"><strong>70.33%</strong><span>random 5.00%</span><small>+65.33 pp</small></td>
                 </tr>
                 <tr>
                   <th scope="row">Cube</th>
                   <td data-label="Moderate"><strong>50.33%</strong><span>random 15.67%</span><small>+34.67 pp</small></td>
-                  <td data-label="Strict"><strong>21.67%</strong><span>random 6.00%</span><small>+15.67 pp</small></td>
+                  <td data-label="Strict"><strong>22.00%</strong><span>random 6.00%</span><small>+16.00 pp</small></td>
                 </tr>
                 <tr>
                   <th scope="row">Reacher</th>
@@ -388,7 +388,7 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">Main values are official LeWM SR; secondary values are paired random and excess over random. Full per-seed JSON records are checked into results/v0.8.</p>
+          <p class="table-note">Main values are official LeWM SR; secondary values are paired random and excess over random. Full per-seed JSON records are in <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/results/v1.0.0/README.md">results/v1.0.0</a>.</p>
         </div>
       </section>
 
@@ -425,11 +425,11 @@
             <h2 id="reproduce-title">Install, audit, evaluate.</h2>
             <p>
               CLEAR-LeWM is MIT-licensed and ships task contracts, deterministic protocols,
-              provenance records, and automated tests in one public repository.
+              provenance records, and automated tests. <a href="https://github.com/DavidSunok/CLEAR-LeWM/pull/9">@kws0402</a> contributed episode-scoped normalization and <a href="https://github.com/DavidSunok/CLEAR-LeWM/pull/10">@halcdev</a> contributed optional <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/docs/V1_EVALUATION.md#push-t-pro">Push-T Pro</a>.
             </p>
             <div class="resource-links">
-              <a href="https://github.com/DavidSunok/CLEAR-LeWM#quick-start">Quick start guide</a>
-              <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/EVALUATION_SPEC_V08.md">v0.8 specification</a>
+              <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/README.md#quick-start">Quick start guide</a>
+              <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/docs/V1_EVALUATION.md">v1.0.0 specification</a>
               <a href="https://github.com/DavidSunok/CLEAR-LeWM/blob/main/docs/RUNTIME_REPRODUCIBILITY.md">Reproduction guide</a>
             </div>
           </div>
@@ -478,5 +478,7 @@ pip install -e '.[dev,lewm]'</code></pre>
         </div>
       </div>
     </footer>
+    <script type="application/json" id="local-registry">{"benchmark_version":"v0.5","canonical_policy_seed":42,"episodes_per_result":100,"matched_official_reference":{"episodes_per_result":100,"method":"Official LeWM","policy_seed":42,"results":[{"excess_over_random_pp":85,"protocol":"moderate","random_success_rate_percent":3,"success_rate_percent":88,"task":"pusht"},{"excess_over_random_pp":64,"protocol":"strict","random_success_rate_percent":7,"success_rate_percent":71,"task":"pusht"},{"excess_over_random_pp":36,"protocol":"moderate","random_success_rate_percent":15,"success_rate_percent":51,"task":"cube"},{"excess_over_random_pp":17,"protocol":"strict","random_success_rate_percent":8,"success_rate_percent":25,"task":"cube"},{"excess_over_random_pp":35,"protocol":"moderate","random_success_rate_percent":5,"success_rate_percent":40,"task":"reacher"},{"excess_over_random_pp":44,"protocol":"strict","random_success_rate_percent":7,"success_rate_percent":51,"task":"reacher"},{"excess_over_random_pp":75,"protocol":"moderate","random_success_rate_percent":6,"success_rate_percent":81,"task":"tworoom"},{"excess_over_random_pp":57,"protocol":"strict","random_success_rate_percent":0,"success_rate_percent":57,"task":"tworoom"}]},"schema_version":"clear-lewm-community-leaderboard-v1","submission_count":2,"submissions":[{"benchmark_version":"v0.5","bundle":"submissions/zerotul782231/dinov2-no-proprio-lewm-141dc536","complete_four_task_matrix":false,"contact_github":"zerotul782231","method":"DINOv2 No-Proprio LeWM","method_card":"submissions/zerotul782231/dinov2-no-proprio-lewm-141dc536/METHOD_CARD.md","method_repository":"https://huggingface.co/MinghaoFu/lewm-official-ckpts","method_revision":"141dc536b247898164a7422e3bbb7514429529b6","missing_results":["reacher/moderate","reacher/strict"],"results":[{"excess_over_random_pp":5,"protocol":"moderate","random_success_rate_percent":3,"success_rate_percent":8,"task":"pusht"},{"excess_over_random_pp":0,"protocol":"strict","random_success_rate_percent":7,"success_rate_percent":7,"task":"pusht"},{"excess_over_random_pp":28,"protocol":"moderate","random_success_rate_percent":15,"success_rate_percent":43,"task":"cube"},{"excess_over_random_pp":9,"protocol":"strict","random_success_rate_percent":8,"success_rate_percent":17,"task":"cube"},{"excess_over_random_pp":49,"protocol":"moderate","random_success_rate_percent":6,"success_rate_percent":55,"task":"tworoom"},{"excess_over_random_pp":26,"protocol":"strict","random_success_rate_percent":0,"success_rate_percent":26,"task":"tworoom"}],"training_data_track":"standard-data","verification":"self-reported"},{"benchmark_version":"v0.5","bundle":"submissions/zerotul782231/gcbc-joint-lewm-141dc536","complete_four_task_matrix":false,"contact_github":"zerotul782231","method":"GCBC Joint LeWM","method_card":"submissions/zerotul782231/gcbc-joint-lewm-141dc536/METHOD_CARD.md","method_repository":"https://huggingface.co/MinghaoFu/lewm-official-ckpts","method_revision":"141dc536b247898164a7422e3bbb7514429529b6","missing_results":["reacher/moderate","reacher/strict"],"results":[{"excess_over_random_pp":6,"protocol":"moderate","random_success_rate_percent":3,"success_rate_percent":9,"task":"pusht"},{"excess_over_random_pp":2,"protocol":"strict","random_success_rate_percent":7,"success_rate_percent":9,"task":"pusht"},{"excess_over_random_pp":1,"protocol":"moderate","random_success_rate_percent":15,"success_rate_percent":16,"task":"cube"},{"excess_over_random_pp":-5,"protocol":"strict","random_success_rate_percent":8,"success_rate_percent":3,"task":"cube"},{"excess_over_random_pp":9,"protocol":"moderate","random_success_rate_percent":6,"success_rate_percent":15,"task":"tworoom"},{"excess_over_random_pp":9,"protocol":"strict","random_success_rate_percent":0,"success_rate_percent":9,"task":"tworoom"}],"training_data_track":"standard-data","verification":"self-reported"}]}</script>
+    <script type="application/json" id="local-summary">[{"task":"cube","mode":"moderate","model":"dinov2-no-proprio-lewm","success_mean_percent":44.666666666666664},{"task":"cube","mode":"moderate","model":"gcbc-joint-lewm","success_mean_percent":17.666666666666668},{"task":"cube","mode":"moderate","model":"official","success_mean_percent":50.333333333333336},{"task":"cube","mode":"moderate","model":"random","success_mean_percent":15.666666666666666},{"task":"cube","mode":"strict","model":"dinov2-no-proprio-lewm","success_mean_percent":13.0},{"task":"cube","mode":"strict","model":"gcbc-joint-lewm","success_mean_percent":3.6666666666666665},{"task":"cube","mode":"strict","model":"official","success_mean_percent":22.0},{"task":"cube","mode":"strict","model":"random","success_mean_percent":6.0},{"task":"pusht","mode":"moderate","model":"dinov2-no-proprio-lewm","success_mean_percent":7.333333333333333},{"task":"pusht","mode":"moderate","model":"gcbc-joint-lewm","success_mean_percent":5.333333333333333},{"task":"pusht","mode":"moderate","model":"official","success_mean_percent":87.0},{"task":"pusht","mode":"moderate","model":"random","success_mean_percent":4.0},{"task":"pusht","mode":"strict","model":"dinov2-no-proprio-lewm","success_mean_percent":8.666666666666666},{"task":"pusht","mode":"strict","model":"gcbc-joint-lewm","success_mean_percent":7.333333333333333},{"task":"pusht","mode":"strict","model":"official","success_mean_percent":70.33333333333333},{"task":"pusht","mode":"strict","model":"random","success_mean_percent":5.0},{"task":"reacher","mode":"moderate","model":"official","success_mean_percent":79.66666666666667},{"task":"reacher","mode":"moderate","model":"random","success_mean_percent":7.333333333333333},{"task":"reacher","mode":"strict","model":"official","success_mean_percent":87.0},{"task":"reacher","mode":"strict","model":"random","success_mean_percent":8.0},{"task":"tworoom","mode":"moderate","model":"dinov2-no-proprio-lewm","success_mean_percent":43.666666666666664},{"task":"tworoom","mode":"moderate","model":"gcbc-joint-lewm","success_mean_percent":16.0},{"task":"tworoom","mode":"moderate","model":"official","success_mean_percent":83.0},{"task":"tworoom","mode":"moderate","model":"random","success_mean_percent":6.666666666666667},{"task":"tworoom","mode":"strict","model":"dinov2-no-proprio-lewm","success_mean_percent":25.666666666666668},{"task":"tworoom","mode":"strict","model":"gcbc-joint-lewm","success_mean_percent":6.666666666666667},{"task":"tworoom","mode":"strict","model":"official","success_mean_percent":51.333333333333336},{"task":"tworoom","mode":"strict","model":"random","success_mean_percent":1.6666666666666667}]</script>
   </body>
 </html>

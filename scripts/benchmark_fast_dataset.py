@@ -18,6 +18,7 @@ import torch
 def _measure_backend(backend, args, queue) -> None:
     import stable_worldmodel as swm
 
+    from clear_lewm.datasets import hdf5_dataset_path
     from clear_lewm.fast_dataset import FastMemmapDataset
     from clear_lewm.fast_profiles import load_profile_dataset
 
@@ -32,8 +33,10 @@ def _measure_backend(backend, args, queue) -> None:
             **kwargs,
         )
     else:
-        dataset = swm.data.load_dataset(
-            args.source, transform=None, cache_dir=args.cache_dir, **kwargs
+        dataset = swm.data.HDF5Dataset(
+            path=hdf5_dataset_path(args.cache_dir, args.source),
+            transform=None,
+            **kwargs,
         )
     count = (args.warmup_batches + args.batches) * args.batch_size
     rng = np.random.default_rng(args.seed)
@@ -108,7 +111,7 @@ def main() -> int:
                 f"FAST task mismatch: expected {args.task!r}, "
                 f"got {fast_meta.get('task')!r}"
             )
-        if fast_meta.get("source") != profile.source:
+        if not profile.matches_source(fast_meta.get("source")):
             parser.error(
                 f"FAST source mismatch: expected {profile.source!r}, "
                 f"got {fast_meta.get('source')!r}"
