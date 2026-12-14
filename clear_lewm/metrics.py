@@ -52,12 +52,29 @@ def bootstrap_ci(
     return float(low), float(high)
 
 
+def random_floor_summary(draws) -> dict:
+    """Mean success rate of several random draws on one manifest, and its spread.
+
+    ``draws`` has shape [draws, episodes]; one draw is one random policy seed.
+    """
+    draws = np.asarray(draws, dtype=bool)
+    if draws.ndim != 2 or draws.size == 0:
+        raise ValueError("Random floor draws must have shape [draws, episodes]")
+    rates = draws.mean(axis=1) * 100.0
+    return {
+        "random_floor_draws": int(len(rates)),
+        "random_floor_success_rate_percent": float(rates.mean()),
+        "random_floor_sd_pp": float(rates.std(ddof=1)) if len(rates) > 1 else None,
+    }
+
+
 def summarize_success(
     success_trace,
     random_trace=None,
     hold_steps: int = 1,
     bootstrap_samples: int = 10_000,
     seed: int = 0,
+    random_floor=None,
 ) -> dict:
     trace = _as_trace(success_trace)
     first_hit = trace.any(axis=1)
@@ -94,6 +111,14 @@ def summarize_success(
                 "paired_gain_ci95_pp": [gain_low * 100.0, gain_high * 100.0],
             }
         )
+    if random_floor is not None:
+        floor = random_floor_summary(random_floor)
+        if np.asarray(random_floor).shape[1] != len(first_hit):
+            raise ValueError("Method and random floor must use the same manifest")
+        result.update(floor)
+        result["excess_over_random_floor_pp"] = float(
+            first_hit.mean() * 100.0 - floor["random_floor_success_rate_percent"]
+        )
     return result
 
 
@@ -107,3 +132,23 @@ def load_success_trace(path: str | Path):
     if "metrics" in data and "episode_successes" in data["metrics"]:
         return data["metrics"]["episode_successes"]
     raise KeyError(f"Could not find success values in {path}")
+
+
+def load_random_floor(path: str | Path) -> np.ndarray | None:
+    """Return the [draws, episodes] outcomes of a random result's floor, if any.
+
+    Results written with one draw have no floor. The first draw of a floor is the
+    paired random run, so it must equal the result's own episode outcomes.
+    """
+    data = json.loads(Path(path).read_text())
+    floor = data.get("random_floor") if isinstance(data, dict) else None
+    if floor is None:
+        return None
+    draws = np.asarray(floor["episode_successes"], dtype=bool)
+    if draws.ndim != 2 or draws.size == 0:
+        raise ValueError(
+            f"Random floor draws must have shape [draws, episodes] in {path}"
+        )
+    if draws[0].tolist() != list(data.get("episode_successes", [])):
+        raise ValueError(f"The first floor draw is not the paired random run in {path}")
+    return draws

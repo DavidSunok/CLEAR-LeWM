@@ -16,8 +16,20 @@ from . import validator_20261021 as provenance
 from .datasets import file_sha256, hdf5_dataset_path, metadata_fingerprint
 from .environment import collect_environment, require_official_stable_worldmodel
 from .manifests import load_manifest
-from .metrics import load_success_trace, summarize_success
+from .metrics import (
+    load_random_floor,
+    load_success_trace,
+    random_floor_summary,
+    summarize_success,
+)
 from .protocols import ProtocolSpec, normalize_task, protocol_from_dict
+from .references import (
+    PRIVILEGED_BRAKING,
+    REFERENCE_POLICIES,
+    PrivilegedBraking,
+    braking_angle_mode,
+    random_draw_seeds,
+)
 from .runtime import audit_hydra_targets, configure_import_paths
 from .tasks import (
     cube_symmetry_angle_deg,
@@ -36,6 +48,7 @@ OFFICIAL_DATASETS = {
 BENCHMARK_VERSION = evaluation_runtime.BENCHMARK_VERSION
 BENCHMARK_LABEL = evaluation_runtime.BENCHMARK_LABEL
 PLANNERS = ("cem", "adam", "dinowm-gd")
+NON_MODEL_POLICIES = ("random", *REFERENCE_POLICIES)
 
 
 def _json_safe(value):
@@ -185,11 +198,26 @@ def _load_paired_random_trace(
         mismatches.append("protocol")
     if payload.get("checkpoint") is not None:
         mismatches.append("checkpoint")
+    if payload.get("reference") is not None:
+        mismatches.append("reference")
     if mismatches:
         raise ValueError(
             "Paired random result identity mismatch: " + ", ".join(mismatches)
         )
     return load_success_trace(path)
+
+
+def _evaluate_further_draws(world, make_policy, seeds, evaluate) -> list:
+    """Run one more random draw per policy seed on the same pairs.
+
+    Each draw attaches a fresh policy, so its seed alone fixes its actions.
+    Returns the episode outcomes of each draw, in the order of ``seeds``.
+    """
+    outcomes = []
+    for draw_seed in seeds:
+        world.set_policy(make_policy(draw_seed))
+        outcomes.append(np.asarray(evaluate()["episode_successes"], dtype=bool))
+    return outcomes
 
 
 def _load_normalization_episodes(path: str | Path) -> np.ndarray:
@@ -570,6 +598,7 @@ def evaluate_manifest(
     solver_spec: dict | None = None,
     planner: str = "cem",
     normalization_episodes: str | Path | None = None,
+    random_draws: int = 1,
 ) -> dict:
     run_started = time.perf_counter()
     evaluation_runtime.reject_legacy_switches()
@@ -585,8 +614,12 @@ def evaluate_manifest(
         raise ValueError("--planner only applies to world-model planning")
     if planner != "cem" and topk is not None:
         raise ValueError("--topk is only supported by the CEM planner")
-    if policy == "random" and planner != "cem":
+    if policy in NON_MODEL_POLICIES and planner != "cem":
         raise ValueError("--planner requires a world-model policy")
+    if random_draws < 1:
+        raise ValueError("random_draws must be at least 1")
+    if random_draws > 1 and policy != "random":
+        raise ValueError("--random-draws requires --policy random")
     if planner == "dinowm-gd" and actor_warmstart is True:
         raise ValueError(
             "--planner dinowm-gd does not support actor-prior initialization; "
@@ -602,6 +635,10 @@ def evaluate_manifest(
     manifest_sha256 = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
     task = normalize_task(manifest["task"])
     protocol = protocol_from_dict(manifest["protocol"], strict=True)
+    if policy == PRIVILEGED_BRAKING and task != "reacher":
+        raise ValueError(
+            f"{PRIVILEGED_BRAKING} is a Reacher reference, not one for {task}"
+        )
     upstream_dir = Path(
         upstream_dir or Path(__file__).resolve().parents[1] / "third_party" / "le-wm"
     ).resolve()
@@ -636,6 +673,7 @@ def evaluate_manifest(
         require_official_stable_worldmodel()
 
     seed = int(policy_seed if policy_seed is not None else manifest["policy_seed"])
+    draw_seeds = random_draw_seeds(seed, random_draws)
     random_trace = (
         _load_paired_random_trace(
             random_results,
@@ -647,6 +685,7 @@ def evaluate_manifest(
         if random_results
         else None
     )
+    paired_floor = load_random_floor(random_results) if random_results else None
     _seed_everything(seed, cpu_threads=cpu_threads)
     if matmul_precision is not None:
         torch.set_float32_matmul_precision(matmul_precision)
@@ -675,7 +714,7 @@ def evaluate_manifest(
             if solver_batch_size < 1:
                 raise ValueError("solver_batch_size must be at least 1")
             cfg.solver.batch_size = int(solver_batch_size)
-        if policy != "random":
+        if policy not in NON_MODEL_POLICIES:
             evaluation_runtime.apply_solver_spec(cfg, solver_spec, inference_mode)
     history = evaluation_runtime.history_spec(
         history_blocks, history_block_size, int(cfg.plan_config.action_block)
@@ -736,8 +775,14 @@ def evaluate_manifest(
     actor_warmstart_effective = None
     cost_counter = None
     solver = None
+    reference = None
     if policy == "random":
         attached_policy = swm.policy.RandomPolicy(seed=seed)
+        checkpoint = None
+        batched_criterion_patch = False
+    elif policy == PRIVILEGED_BRAKING:
+        attached_policy = PrivilegedBraking(braking_angle_mode(protocol))
+        reference = attached_policy.record()
         checkpoint = None
         batched_criterion_patch = False
     else:
@@ -807,7 +852,7 @@ def evaluate_manifest(
     start_steps = [pair["start_step"] for pair in manifest["pairs"]]
     attached_policy, history_record, episode_records = evaluation_runtime.wrap_history(
         attached_policy,
-        policy != "random",
+        policy not in NON_MODEL_POLICIES,
         dataset,
         episodes,
         start_steps,
@@ -841,37 +886,60 @@ def evaluate_manifest(
             )
         numerics_start = provenance.numerics_snapshot()
         evaluation_started = time.perf_counter()
+        evaluate_kwargs = {
+            "dataset": dataset,
+            "start_steps": start_steps,
+            "goal_offset": protocol.goal_offset,
+            "eval_budget": protocol.eval_budget,
+            "episodes_idx": episodes,
+            "callables": OmegaConf.to_container(
+                cfg.eval.get("callables"), resolve=True
+            ),
+        }
         raw_metrics = world.evaluate(
-            dataset=dataset,
-            start_steps=start_steps,
-            goal_offset=protocol.goal_offset,
-            eval_budget=protocol.eval_budget,
-            episodes_idx=episodes,
-            callables=OmegaConf.to_container(cfg.eval.get("callables"), resolve=True),
-            video=Path(video_dir) if video_dir else None,
+            **evaluate_kwargs, video=Path(video_dir) if video_dir else None
         )
         evaluation_seconds = time.perf_counter() - evaluation_started
         numerics_end = provenance.numerics_snapshot()
+        topology_records = (
+            topology_audit_records()
+            if task == "tworoom" and protocol.tworoom_collision_mode == "swept"
+            else []
+        )
         if reacher_audit is not None:
             reacher_audit.record["gate_at_evaluate_end"] = reacher_audit.gate_state(
                 world
             )
+            reacher_audit.close()  # The audit describes the paired draw alone.
+        floor_started = time.perf_counter()
+        further_draws = _evaluate_further_draws(
+            world,
+            lambda draw_seed: swm.policy.RandomPolicy(seed=draw_seed),
+            draw_seeds[1:],
+            lambda: world.evaluate(**evaluate_kwargs, video=None),
+        )
+        floor_seconds = time.perf_counter() - floor_started
     finally:
         if reacher_audit is not None:
             reacher_audit.close()
         world.close()
 
     episode_successes = np.asarray(raw_metrics["episode_successes"], dtype=bool)
-    topology_records = (
-        topology_audit_records()
-        if task == "tworoom" and protocol.tworoom_collision_mode == "swept"
-        else []
-    )
+    random_floor = None
+    if further_draws:
+        draws = np.stack([episode_successes, *further_draws])
+        random_floor = {
+            "policy_seeds": draw_seeds,
+            "episode_successes": draws.tolist(),
+            **random_floor_summary(draws),
+            "further_draws_seconds": floor_seconds,
+        }
     summary = summarize_success(
         episode_successes,
         random_trace=random_trace,
         hold_steps=1,
         seed=seed,
+        random_floor=paired_floor,
     )
     summary.pop("final_state_success_rate_percent", None)
     summary.pop("sustained_success_rate_percent", None)
@@ -917,6 +985,7 @@ def evaluate_manifest(
         "protocol": protocol.to_dict(),
         "policy": policy_label or policy,
         "checkpoint": checkpoint,
+        "reference": reference,
         "policy_seed": seed,
         "dataset_name": resolved_dataset_name,
         "dataset_file": source_path.name,
@@ -964,7 +1033,9 @@ def evaluate_manifest(
             "direct_solver": direct_solver,
             "planner": solver_spec,
         },
-        "solver_resolved": solver_resolved if policy != "random" else None,
+        "solver_resolved": (
+            solver_resolved if policy not in NON_MODEL_POLICIES else None
+        ),
         "solver_trace": cost_counter.record() if cost_counter is not None else None,
         "solver_timing": (
             solver.timing_summary() if hasattr(solver, "timing_summary") else None
@@ -981,6 +1052,7 @@ def evaluate_manifest(
         "trace_hooks": trace_hooks is not None,
         "metrics": summary,
         "episode_successes": episode_successes.tolist(),
+        "random_floor": random_floor,
         "raw_world_metrics": _json_safe(raw_metrics),
         "topology": (
             {

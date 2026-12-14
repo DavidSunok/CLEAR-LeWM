@@ -15,6 +15,7 @@ from clear_lewm.runner import (
     _audit_checkpoint_state,
     _checkpoint_record,
     _compose_config,
+    _evaluate_further_draws,
     _install_batched_lewm_criterion,
     _install_pusht_success,
     _install_reacher_success,
@@ -327,6 +328,83 @@ def test_paired_random_result_accepts_an_identical_run_identity(tmp_path):
             protocol_name="strict",
             policy_seed=7,
         )
+
+
+def test_paired_random_result_rejects_a_privileged_reference(tmp_path):
+    result = {
+        "schema_version": "clear-lewm-result-v1",
+        "benchmark_version": "v1.0.0",
+        "manifest_sha256": "same",
+        "task": "reacher",
+        "protocol": {"name": "strict"},
+        "policy_seed": 0,
+        "checkpoint": None,
+        "reference": {"name": "privileged-braking"},
+        "episode_successes": [True, True],
+    }
+    path = tmp_path / "braking.json"
+    path.write_text(json.dumps(result))
+    with pytest.raises(ValueError, match="reference"):
+        _load_paired_random_trace(
+            path,
+            manifest_sha256="same",
+            task="reacher",
+            protocol_name="strict",
+            policy_seed=0,
+        )
+
+
+def test_further_random_draws_attach_one_seeded_policy_each():
+    class World:
+        def __init__(self):
+            self.seeds = []
+
+        def set_policy(self, policy):
+            self.seeds.append(policy.seed)
+
+        def evaluate(self):
+            return {"episode_successes": [self.seeds[-1] % 2 == 0, True]}
+
+    world = World()
+    outcomes = _evaluate_further_draws(
+        world, lambda seed: SimpleNamespace(seed=seed), [3, 4], world.evaluate
+    )
+    assert world.seeds == [3, 4]
+    assert [draw.tolist() for draw in outcomes] == [[False, True], [True, True]]
+    assert _evaluate_further_draws(world, None, [], world.evaluate) == []
+
+
+def test_random_draws_need_the_random_policy(tmp_path):
+    common = {"manifest_path": tmp_path / "missing.json", "output": tmp_path / "o"}
+    with pytest.raises(ValueError, match="requires --policy random"):
+        evaluate_manifest(**common, policy="official/pusht", random_draws=3)
+    with pytest.raises(ValueError, match="at least 1"):
+        evaluate_manifest(**common, policy="random", random_draws=0)
+
+
+def test_privileged_braking_is_a_reacher_reference(tmp_path):
+    manifest = Path(__file__).resolve().parents[1] / "manifests/v0.9/pusht"
+    with pytest.raises(ValueError, match="Reacher reference"):
+        evaluate_manifest(
+            manifest_path=manifest / "strict-seed0-n100.json",
+            policy="privileged-braking",
+            output=tmp_path / "out.json",
+        )
+    with pytest.raises(ValueError, match="world-model policy"):
+        evaluate_manifest(
+            manifest_path=tmp_path / "missing.json",
+            policy="privileged-braking",
+            output=tmp_path / "out.json",
+            planner="adam",
+        )
+
+
+def test_random_draws_cli_defaults_to_one_paired_draw():
+    parser = build_parser()
+    common = ["evaluate", "--manifest", "m.json", "--output", "o.json"]
+    assert parser.parse_args(common).random_draws == 1
+    args = parser.parse_args([*common, "--random-draws", "30"])
+    assert args.random_draws == 30
 
 
 def test_actor_warmstart_cli_is_explicit_and_defaults_to_auto():

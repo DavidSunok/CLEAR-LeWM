@@ -7,7 +7,7 @@ from pathlib import Path
 from .audit import audit_dataset
 from .evaluation_runtime import load_solver_spec
 from .manifests import generate_manifest, save_manifest
-from .metrics import load_success_trace, summarize_success
+from .metrics import load_random_floor, load_success_trace, summarize_success
 from .protocols import PROTOCOLS, TASKS
 from .runner import PLANNERS, evaluate_manifest
 from .submissions import validate_submission
@@ -172,6 +172,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="planner specification JSON in planners_20261021 format",
     )
     evaluate.add_argument("--random-results")
+    evaluate.add_argument(
+        "--random-draws",
+        type=int,
+        default=1,
+        help=(
+            "random policy only: number of random draws on the manifest; the first "
+            "is the paired run, and their mean success rate is the random floor"
+        ),
+    )
     evaluate.add_argument("--video-dir")
     return parser
 
@@ -205,12 +214,16 @@ def main(argv: list[str] | None = None) -> int:
         random_trace = (
             load_success_trace(args.random_results) if args.random_results else None
         )
+        random_floor = (
+            load_random_floor(args.random_results) if args.random_results else None
+        )
         report = summarize_success(
             trace,
             random_trace=random_trace,
             hold_steps=args.hold_steps,
             bootstrap_samples=args.bootstrap_samples,
             seed=args.seed,
+            random_floor=random_floor,
         )
         _write_or_print(report, args.output)
         return 0
@@ -251,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             no_history_placeholder=args.no_history_placeholder,
             solver_spec=load_solver_spec(args.solver_spec),
             normalization_episodes=args.normalization_episodes,
+            random_draws=args.random_draws,
         )
         print(json.dumps(result["metrics"], indent=2, sort_keys=True))
         return 0

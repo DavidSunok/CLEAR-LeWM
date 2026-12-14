@@ -170,6 +170,19 @@ def test_submission_rejects_noncanonical_manifest(tmp_path):
         validate_submission(path, repo_root=ROOT)
 
 
+def test_submission_rejects_a_privileged_reference(tmp_path):
+    path = _bundle(tmp_path)
+    submission = json.loads(path.read_text())
+    result_path = path.parent / submission["results"][0]["path"]
+    result = json.loads(result_path.read_text())
+    result["reference"] = {"name": "privileged-braking", "kind": "privileged-state"}
+    result_path.write_text(json.dumps(result))
+    submission["results"][0]["sha256"] = _sha256(result_path)
+    path.write_text(json.dumps(submission))
+    with pytest.raises(SubmissionValidationError, match="Privileged reference"):
+        validate_submission(path, repo_root=ROOT)
+
+
 def test_reproducible_submission_requires_checkpoint_url(tmp_path):
     path = _bundle(tmp_path)
     submission = json.loads(path.read_text())
