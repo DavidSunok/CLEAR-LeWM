@@ -32,7 +32,9 @@ Both modes use:
 6. a 50-step closed-loop control budget.
 
 No mode replays expert actions. Privileged state is read only by the external
-evaluator after the evaluated policy advances the simulator.
+evaluator after the evaluated policy advances the simulator, and by the labelled
+[reference policies](#reference-policies-and-the-random-floor), whose results
+cannot be submitted.
 
 ## Moderate: minimal evaluator repair
 
@@ -120,6 +122,33 @@ throughput mode and is not numerically equivalent.
 Representation-only planning comparisons must pass `--actor-warmstart off`.
 Action-head or custom-runtime evaluations must state their inference mode and
 retain the runtime source hashes written by CLEAR-LeWM.
+
+## Reference policies and the random floor
+
+`--policy privileged-braking` is a privileged-state reference for Reacher, not
+a method. Before each action it reads every environment's joint angles, joint
+speeds and goal joint configuration from the simulator, and applies
+`clip(10 * error - 0.1 * speed, -1, 1)` to each joint, with no model and no
+planning. Joint errors use the manifest's Reacher topology, as joint success
+does; under endpoint success the shoulder takes the shortest periodic error,
+because the fingertip is periodic in it. The reference measures how much of a
+Reacher mode the true state solves without prediction. Its result records
+`reference` with the inputs and gains. It cannot serve as `--random-results`,
+and submission validation rejects it.
+
+`--random-draws K` runs `K` random draws on the same manifest. The first is the
+paired random run, with the manifest's policy seed. The others are seeded with
+the first 32-bit word of each child of
+`numpy.random.SeedSequence(seed).spawn(K - 1)`. The result records
+`random_floor`: each draw's seed and episode outcomes, their mean success rate
+and the standard deviation across draws. A model run whose `--random-results`
+file carries a floor also reports `random_floor_success_rate_percent` and
+`excess_over_random_floor_pp`.
+
+Migration note: both are additive. Without them every number is computed as
+before, so old and new results are comparable; new results carry
+`reference: null` and `random_floor: null`. A paired random result is the same
+with or without a floor: its timing and audits describe the paired draw alone.
 
 ## Version and provenance
 

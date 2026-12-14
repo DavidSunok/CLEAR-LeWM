@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from clear_lewm.protocols import get_protocol
+from clear_lewm.references import PrivilegedBraking, braking_angle_mode
 from clear_lewm.runner import _install_reacher_success
 
 os.environ.setdefault("MUJOCO_GL", "egl")
@@ -60,4 +61,22 @@ def test_reacher_gate_survives_recompile():
     target = _place_at_target(env)
     _, _, terminated, _, _ = env.step(np.zeros(2, dtype=np.float64))
     assert np.max(np.abs(env.env.physics.data.qpos - target)) < 0.05
+    assert terminated
+
+
+def test_privileged_braking_reaches_and_holds_a_strict_goal():
+    env = _reacher_class()(task="qpos_match", seed=0)
+    protocol = get_protocol("strict")
+    _install_reacher_success(_world(env), protocol)
+    env.reset(seed=0)
+    env.env.physics.data.qpos[:] = [0.0, 0.0]
+    env.env.physics.data.qvel[:] = 0.0
+    env.env.physics.forward()
+    env.set_target_qpos(np.array([1.0, -0.5]))
+    policy = PrivilegedBraking(braking_angle_mode(protocol))
+    policy.set_env(_world(env).envs)
+    for _ in range(protocol.eval_budget):
+        _, _, terminated, _, _ = env.step(policy.get_action({})[0])
+        if terminated:
+            break
     assert terminated

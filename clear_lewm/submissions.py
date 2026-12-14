@@ -155,6 +155,10 @@ def _validate_result(
     label = str(result_path)
     if result.get("schema_version") != RESULT_SCHEMA:
         raise SubmissionValidationError(f"Unsupported result schema in {label}")
+    if result.get("reference") is not None:
+        raise SubmissionValidationError(
+            f"Privileged reference results cannot be submitted: {label}"
+        )
     if version == "v0.8" and result.get("benchmark_version") != version:
         raise SubmissionValidationError(
             f"Result does not declare benchmark_version={version!r}: {label}"

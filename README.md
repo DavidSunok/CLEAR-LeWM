@@ -252,6 +252,28 @@ for shorter diagnostic runs. Result JSON records the initialization, source
 revision, model scope, finite-value checks, and aggregate solver runtime. No
 performance advantage is claimed.
 
+For Reacher, `--policy privileged-braking` runs a labelled privileged-state
+reference: a braking controller that reads the true joint state. It is an upper
+reference, not a method, and its results cannot be submitted. With
+`--policy random`, `--random-draws 30` adds 29 random draws on the same pairs to
+the paired run and records their mean success rate as the random floor. A model
+run reports its excess over that floor when its `--random-results` file has one.
+See [reference policies](EVALUATION_SPEC.md#reference-policies-and-the-random-floor).
+
+```bash
+clear-lewm evaluate \
+  --manifest manifests/v0.9/reacher/strict-seed42-n100.json \
+  --policy privileged-braking --cache-dir "$STABLEWM_HOME" \
+  --dataset-path "$STABLEWM_HOME/datasets/dmc/reacher_random.hdf5" \
+  --output results/reacher-v1-strict-braking.json
+
+clear-lewm evaluate \
+  --manifest manifests/v0.9/reacher/strict-seed42-n100.json \
+  --policy random --random-draws 30 --cache-dir "$STABLEWM_HOME" \
+  --dataset-path "$STABLEWM_HOME/datasets/dmc/reacher_random.hdf5" \
+  --output results/reacher-v1-strict-random-floor.json
+```
+
 ## Audited FAST training I/O
 
 FAST is an optional derived reader, not a new dataset. It decodes once into
