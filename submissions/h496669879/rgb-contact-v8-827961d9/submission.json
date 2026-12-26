@@ -1,0 +1,39 @@
+{
+  "schema_version": "clear-lewm-submission-v1",
+  "method": {
+    "name": "RGB contact prediction and robust search v8",
+    "repository": "https://github.com/h496669879/CLEAR-LeWM/tree/fb6a37dd61ce08e37c501cdea8baf429be1f10ef/submissions/h496669879/rgb-contact-v8-827961d9",
+    "revision": "fb6a37dd61ce08e37c501cdea8baf429be1f10ef",
+    "license": "MIT for the public method card and benchmark records. The private controller and weights are not distributed."
+  },
+  "contact": {
+    "github": "h496669879"
+  },
+  "benchmark": {
+    "version": "v0.8",
+    "training_data_track": "external-data",
+    "training_data": {
+      "description": "2,048 self-collected two-step contact probes with privileged training resets and mirrored augmentation. Evaluation data excluded from fitting. See the method card for the archive hashes.",
+      "source": "https://pypi.org/project/gym-pusht/0.1.8/",
+      "revision": "gym-pusht==0.1.8, corpus SHA-256 54e1bbe93c9008d24c1875953718d87275149c90dca14f663c3ddfa63106b6ac",
+      "license": "Simulator Apache-2.0. Private derived training records not distributed."
+    }
+  },
+  "verification": {
+    "requested": "self-reported"
+  },
+  "results": [
+    {
+      "task": "pusht",
+      "protocol": "moderate",
+      "path": "results/pusht-moderate.json",
+      "sha256": "9d55b648dab018fae1be60d60cb45199dd01075f083e2037e7acc666218d9755"
+    },
+    {
+      "task": "pusht",
+      "protocol": "strict",
+      "path": "results/pusht-strict.json",
+      "sha256": "717d91e00b0119e3266f71f6ce60bef5b5e5ae3d9381a93a4ff71aa8e3c3d8cd"
+    }
+  ]
+}

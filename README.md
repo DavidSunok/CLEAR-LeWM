@@ -331,6 +331,19 @@ independently reproduced.
 |  | Reacher | - | - |  |
 |  | TwoRoom | 15% / 6% (+9 pp) | 9% / 0% (+9 pp) |  |
 
+### Community submissions · v0.8 · external-data
+
+Each entry uses its versioned manifests and paired random control.
+Training access and planning budgets can differ. See the method cards
+and [separate registry](submissions/additional_tracks.json).
+
+| Method | Task | Moderate | Strict | Verification |
+|---|---|---:|---:|---|
+| [RGB contact prediction and robust search v8](submissions/h496669879/rgb-contact-v8-827961d9/METHOD_CARD.md) | PushT | 100% / 3% (+97 pp) | 100% / 7% (+93 pp) | self-reported; [@h496669879](https://github.com/h496669879) |
+|  | Cube | - | - |  |
+|  | Reacher | - | - |  |
+|  | TwoRoom | - | - |  |
+
 A dash means that task/mode was not submitted. Supplementary evidence
 that does not match the canonical manifest/seed contract remains in each
 method card and is not mixed into this table.
