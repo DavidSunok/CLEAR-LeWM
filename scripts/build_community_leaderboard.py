@@ -14,6 +14,7 @@ from clear_lewm.submissions import validate_submission
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "submissions" / "leaderboard.json"
+TRACKS_PATH = ROOT / "submissions" / "additional_tracks.json"
 README_PATH = ROOT / "README.md"
 CHART_PATH = ROOT / "assets" / "community_model_comparison.png"
 README_START = "<!-- community-leaderboard:start -->"
@@ -101,7 +102,7 @@ def _official_reference(root: Path) -> dict:
     }
 
 
-def build_registry(root: Path = ROOT) -> dict:
+def _read_submissions(root: Path) -> list[dict]:
     submissions = []
     submission_root = root / "submissions"
     for manifest_path in sorted(submission_root.glob("*/*/submission.json")):
@@ -146,7 +147,31 @@ def build_registry(root: Path = ROOT) -> dict:
             }
         )
 
+    return submissions
+
+
+def _group_tracks(submissions: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Only the historical comparison shares the v0.5 reference figure."""
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for entry in submissions:
+        key = entry["benchmark_version"], entry["training_data_track"]
+        groups.setdefault(key, []).append(entry)
+    historical = groups.pop(("v0.5", "standard-data"), [])
+    additional = [
+        {
+            "benchmark_version": version,
+            "training_data_track": track,
+            "submissions": entries,
+        }
+        for (version, track), entries in sorted(groups.items())
+    ]
+    return historical, additional
+
+
+def build_registry(root: Path = ROOT) -> dict:
+    submissions, additional = _group_tracks(_read_submissions(root))
     return {
+        "additional_tracks": additional,
         "schema_version": "clear-lewm-community-leaderboard-v1",
         "benchmark_version": "v0.5",
         "canonical_policy_seed": 42,
@@ -333,7 +358,40 @@ def render_readme(registry: dict) -> str:
         "| Method | Task | Moderate | Strict | Verification |",
         "|---|---|---:|---:|---|",
     ]
-    for submission in registry["submissions"]:
+    lines.extend(_table_rows(registry["submissions"]))
+    for group in registry.get("additional_tracks", []):
+        version = group["benchmark_version"]
+        track = group["training_data_track"]
+        lines.extend(
+            [
+                "",
+                f"### Community submissions · {version} · {track}",
+                "",
+                "Each entry uses its versioned manifests and paired random control.",
+                "Training access and planning budgets can differ. See the method cards",
+                "and [separate registry](submissions/additional_tracks.json).",
+                "",
+                "| Method | Task | Moderate | Strict | Verification |",
+                "|---|---|---:|---:|---|",
+            ]
+        )
+        lines.extend(_table_rows(group["submissions"]))
+    lines.extend(
+        [
+            "",
+            "A dash means that task/mode was not submitted. Supplementary evidence",
+            "that does not match the canonical manifest/seed contract remains in each",
+            "method card and is not mixed into this table.",
+            "",
+            README_END,
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _table_rows(submissions: list[dict]) -> list[str]:
+    lines = []
+    for submission in submissions:
         by_key = {
             (result["task"], result["protocol"]): result
             for result in submission["results"]
@@ -358,17 +416,7 @@ def render_readme(registry: dict) -> str:
                 f"{verify_cell} |"
             )
             first = False
-    lines.extend(
-        [
-            "",
-            "A dash means that task/mode was not submitted. Supplementary evidence",
-            "that does not match the canonical manifest/seed contract remains in each",
-            "method card and is not mixed into this table.",
-            "",
-            README_END,
-        ]
-    )
-    return "\n".join(lines)
+    return lines
 
 
 def _replace_readme_section(readme: str, section: str) -> str:
@@ -387,9 +435,13 @@ def main() -> None:
     args = parser.parse_args()
 
     registry = build_registry()
-    registry_text = render_registry(registry)
+    tracks = registry["additional_tracks"]
+    tracks_text = render_registry(
+        {"schema_version": "clear-lewm-additional-tracks-v1", "tracks": tracks}
+    )
+    historical = {k: v for k, v in registry.items() if k != "additional_tracks"}
+    registry_text = render_registry(historical)
     registry_sha256 = hashlib.sha256(registry_text.encode()).hexdigest()
-    chart_bytes = render_chart(registry, registry_sha256)
     readme_text = _replace_readme_section(
         README_PATH.read_text(), render_readme(registry)
     )
@@ -413,7 +465,9 @@ def main() -> None:
 
     REGISTRY_PATH.write_text(registry_text)
     README_PATH.write_text(readme_text)
-    CHART_PATH.write_bytes(chart_bytes)
+    TRACKS_PATH.write_text(tracks_text)
+    if CHART_PATH.relative_to(ROOT) in stale:
+        CHART_PATH.write_bytes(render_chart(historical, registry_sha256))
 
 
 if __name__ == "__main__":

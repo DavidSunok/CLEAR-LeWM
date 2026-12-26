@@ -1,0 +1,47 @@
+{
+  "schema_version": "clear-lewm-additional-tracks-v1",
+  "tracks": [
+    {
+      "benchmark_version": "v0.8",
+      "submissions": [
+        {
+          "benchmark_version": "v0.8",
+          "bundle": "submissions/h496669879/rgb-contact-v8-827961d9",
+          "complete_four_task_matrix": false,
+          "contact_github": "h496669879",
+          "method": "RGB contact prediction and robust search v8",
+          "method_card": "submissions/h496669879/rgb-contact-v8-827961d9/METHOD_CARD.md",
+          "method_repository": "https://github.com/h496669879/CLEAR-LeWM/tree/fb6a37dd61ce08e37c501cdea8baf429be1f10ef/submissions/h496669879/rgb-contact-v8-827961d9",
+          "method_revision": "fb6a37dd61ce08e37c501cdea8baf429be1f10ef",
+          "missing_results": [
+            "cube/moderate",
+            "cube/strict",
+            "reacher/moderate",
+            "reacher/strict",
+            "tworoom/moderate",
+            "tworoom/strict"
+          ],
+          "results": [
+            {
+              "excess_over_random_pp": 97,
+              "protocol": "moderate",
+              "random_success_rate_percent": 3,
+              "success_rate_percent": 100,
+              "task": "pusht"
+            },
+            {
+              "excess_over_random_pp": 93,
+              "protocol": "strict",
+              "random_success_rate_percent": 7,
+              "success_rate_percent": 100,
+              "task": "pusht"
+            }
+          ],
+          "training_data_track": "external-data",
+          "verification": "self-reported"
+        }
+      ],
+      "training_data_track": "external-data"
+    }
+  ]
+}
