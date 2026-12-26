@@ -1,5 +1,7 @@
 # RGB contact prediction and robust search v8
 
+**Author**  黄梦如-中国重庆
+
 **PushT only · v0.8 · external-data · self-reported requested**
 
 This submission reports an entire hybrid controller. A learned contact model is one component. The scores do not measure the causal contribution of that component or the performance of a standalone neural policy.
